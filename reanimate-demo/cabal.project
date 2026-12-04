@@ -1,1 +1,18 @@
 packages: .
+          vendor/reanimate-1.1.6.0
+
+-- reanimate is vendored (vendor/reanimate-1.1.6.0, the newest Hackage
+-- release) with two small patches so it builds on GHC 9.4:
+--   * Reanimate.Driver.Server: drop `serverRequirePong`, removed in
+--     websockets 0.13.
+--   * Reanimate.Math.Polygon: add `Eq (APolygon a)`, required by
+--     hashable >= 1.4.
+allow-newer: reanimate:aeson
+
+-- geojson (a reanimate dependency) still uses the `Validate` class that
+-- validation removed in 1.2.
+constraints: validation < 1.2
+
+-- reanimate-svg exhausts GHC's default simplifier tick budget on GHC 9.4.
+package reanimate-svg
+  ghc-options: -fsimpl-tick-factor=1000
