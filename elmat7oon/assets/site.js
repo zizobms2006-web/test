@@ -244,7 +244,10 @@ function orb() {
   const ctx = cv.getContext("2d"); let W, H, R;
   const small = cv.dataset.size === "s", N = innerWidth < 700 ? 700 : (small ? 1100 : 1700), pts = [];
   for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), th = Math.PI * (3 - Math.sqrt(5)) * i; pts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r, n: Math.random() }); }
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.min(W, H) * (W < 700 ? .42 : small ? .42 : .36); };
+  const anchor = $("#orbAnchor"); let AX = null, AY = null;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.min(W, H) * (W < 700 ? .42 : small ? .42 : .36);
+    if (anchor) { const a = anchor.getBoundingClientRect(), c = cv.getBoundingClientRect(); AX = a.left - c.left + a.width / 2; AY = a.top - c.top + a.height / 2; R = a.width * .6; } };
+  document.fonts && document.fonts.ready.then(size); setTimeout(size, 600);
   size(); addEventListener("resize", size);
   let mx = 0, my = 0, tx = 0, ty = 0, rot = 0, vis = true;
   addEventListener("pointermove", e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
@@ -254,7 +257,7 @@ function orb() {
     requestAnimationFrame(frame); if (!vis) return;
     mx += (tx - mx) * .04; my += (ty - my) * .04; rot += reduce ? 0 : .0018;
     ctx.clearRect(0, 0, W, H);
-    const cx = W * (W < 700 ? .5 : cxr), cy = H * .47, ay = rot + mx * .8, ax = .35 + my * .5, ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax), tm = t * .001;
+    const cx = AX ?? W * (W < 700 ? .5 : cxr), cy = AY ?? H * .47, ay = rot + mx * .8, ax = .35 + my * .5, ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax), tm = t * .001;
     for (const p of pts) {
       const wob = 1 + .06 * Math.sin(tm * 1.4 + p.y * 6 + p.n * 6);
       let x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, y = p.y * cb - z * sb; z = p.y * sb + z * cb;

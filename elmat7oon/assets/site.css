@@ -445,3 +445,37 @@ a.ccard:hover{border-color:rgba(92,242,196,.4);transform:translateY(-4px)}
   .filters button{flex:none}
   .qa summary{font-size:16.5px;padding:18px 20px}
 }
+
+/* hero with founder portrait */
+.hero-in{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero .hero-c{text-align:start;max-width:none}
+.hero .hero-c h1{font-size:clamp(32px,3.75vw,56px)}
+.hero .lead{margin-inline:0}
+.hero .ctas{justify-content:flex-start}
+.hero-pic{position:relative;width:min(460px,100%);aspect-ratio:1;justify-self:center}
+.hero-pic::before{content:"";position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(circle,rgba(14,90,85,.55),transparent 65%);z-index:-1}
+.pic{position:absolute;inset:14%;border-radius:50%;overflow:hidden;border:1px solid rgba(92,242,196,.4);
+  box-shadow:0 0 0 10px rgba(92,242,196,.05),0 0 0 22px rgba(92,242,196,.025),0 30px 90px -10px rgba(92,242,196,.35)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;transform:scale(1.12);transition:transform 1.2s var(--ease)}
+.hero-pic:hover .pic img{transform:scale(1.18)}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite;direction:ltr;overflow:visible}
+.ring text{font-family:var(--f-n);font-size:8.4px;letter-spacing:.34em;fill:var(--mint);opacity:.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nameb{position:absolute;bottom:4%;left:50%;translate:-50% 0;white-space:nowrap;text-align:center;padding:10px 20px;border-radius:18px;border:1px solid var(--line2);background:rgba(8,18,15,.82);backdrop-filter:blur(12px)}
+.nameb b{display:block;font-family:var(--f-h);font-size:16px;line-height:1.3}
+.nameb span{font-size:12.5px;color:var(--muted)}
+.hero-pic .float{position:absolute}
+.hero-pic .f1{top:8%;inset-inline-start:auto;right:-8%;left:auto}
+.hero-pic .f2{top:42%;bottom:auto;left:-14%;right:auto}
+@media (max-width:1020px){
+  .hero{padding-top:120px}
+  .hero-in{grid-template-columns:1fr;gap:18px}
+  .hero-pic{order:-1;width:min(280px,72vw)}
+  .hero .hero-c h1{font-size:clamp(26px,7.4vw,48px)}
+  .hero .hero-c{text-align:center}
+  .hero .lead{margin-inline:auto}
+  .hero .ctas{justify-content:center}
+  .nameb{bottom:0;padding:7px 16px}
+  .nameb b{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
