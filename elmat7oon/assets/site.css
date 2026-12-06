@@ -479,3 +479,27 @@ a.ccard:hover{border-color:rgba(92,242,196,.4);transform:translateY(-4px)}
   .nameb b{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.ring{animation:none}}
+
+/* ---------- language switch ---------- */
+.lang{font-family:var(--f-n);font-size:13px;font-weight:600;letter-spacing:.04em;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--muted);transition:color .25s,border-color .25s}
+.lang:hover{color:var(--mint);border-color:rgba(92,242,196,.45)}
+html[lang=en] .lang:not(.m){font-family:"Almarai",sans-serif;letter-spacing:0}
+.mnav .lang.m{display:block;margin-top:14px;text-align:center;font-size:15px}
+.mnav .lang.m:hover{color:var(--mint)}
+@media (max-width:1080px){.nav-in>.lang{padding:7px 11px}}
+
+/* ---------- English (LTR) ---------- */
+html[lang=en]{--f-h:"Space Grotesk",system-ui,sans-serif;--f-b:"Inter",system-ui,sans-serif;--f-n:"Space Grotesk",sans-serif}
+html[lang=en] body{font-size:16.5px;line-height:1.7}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] .ph1{letter-spacing:-.035em}
+html[dir=ltr] .nav-in{padding:10px 22px 10px 10px}
+html[dir=ltr] .strike::after{transform-origin:left}
+html[dir=ltr] .track{animation-name:mql}
+@keyframes mql{to{transform:translateX(-50%)}}
+html[dir=ltr] .mod:hover,html[dir=ltr] .svc:hover{transform:translateX(6px)}
+html[dir=ltr] .hero-pic .f1{right:auto;left:-8%}
+html[dir=ltr] .hero-pic .f2{left:auto;right:-14%}
+html[dir=ltr] .ccard b{text-align:start}
+html[lang=en] h1 .ln{padding-bottom:.2em;margin-bottom:-.12em}
+html[lang=en] h1,html[lang=en] .ph1,html[lang=en] h2{font-weight:700}
+html[lang=en] .nav-links a.new::after{content:"NEW";letter-spacing:.06em;font-size:9px}

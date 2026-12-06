@@ -5,6 +5,8 @@ const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const fine = matchMedia("(pointer:fine)").matches, reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const wa = t => `https://wa.me/${S.wa}${t ? "?text=" + encodeURIComponent(t) : ""}`;
 const page = document.body.dataset.page || "home";
+const EN = document.documentElement.lang === "en", B = EN ? "../" : "", t = (ar, en) => EN ? en : ar;
+const altHref = () => (EN ? "../" : "en/") + (location.pathname.split("/").pop() || "index.html") + location.hash;
 
 const ICON = {
   chat: '<path d="M4 5h16v11H8l-4 4z"/>',
@@ -28,32 +30,35 @@ const WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 1
 
 /* ---------- shell: nav, mobile menu, footer, whatsapp ---------- */
 const LINKS = [
-  ["home", "index.html", "الرئيسية"], ["about", "about.html", "مين إحنا"], ["services", "services.html", "الخدمات"],
-  ["academy", "academy.html", "الأكاديمية"], ["projects", "projects.html", "مشاريعنا"], ["clients", "clients.html", "عملاؤنا"], ["contact", "contact.html", "تواصل معنا"]
+  ["home", "index.html", t("الرئيسية", "Home")], ["about", "about.html", t("مين إحنا", "About")], ["services", "services.html", t("الخدمات", "Services")],
+  ["academy", "academy.html", t("الأكاديمية", "Academy")], ["projects", "projects.html", t("مشاريعنا", "Work")], ["clients", "clients.html", t("عملاؤنا", "Clients")], ["contact", "contact.html", t("تواصل معنا", "Contact")]
 ];
 const cur = page === "project" ? "projects" : page;
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="nav" id="nav"><div class="nav-in">
-  <a class="brand" href="index.html"><img src="assets/img/logo.webp" alt="المسوق المطحون"><span>المسوق المطحون</span></a>
+  <a class="brand" href="index.html"><img src="${B}assets/img/logo.webp" alt="${t("المسوق المطحون", "El Mat7oon")}"><span>${t("المسوق المطحون", "El Mat7oon")}</span></a>
   <nav class="nav-links">${LINKS.slice(1).map(([k, h, t]) => `<a href="${h}" class="${k === cur ? "on" : ""} ${k === "academy" ? "new" : ""}">${t}</a>`).join("")}</nav>
-  <a class="btn btn-p mag nav-cta" href="${wa()}" target="_blank" rel="noopener">ابدأ مشروعك</a>
-  <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i></button>
+  <a class="btn btn-p mag nav-cta" href="${wa()}" target="_blank" rel="noopener">${t("ابدأ مشروعك", "Start a project")}</a>
+  <a class="lang" href="${altHref()}" hreflang="${EN ? "ar" : "en"}" lang="${EN ? "ar" : "en"}" aria-label="${EN ? "النسخة العربية" : "English version"}">${EN ? "عربي" : "EN"}</a>
+  <button class="burger" id="burger" aria-label="${t("القائمة", "Menu")}" aria-expanded="false"><i></i><i></i></button>
 </div></header>
 <div class="mnav" id="mnav" aria-hidden="true"><nav>${LINKS.map(([k, h, t], i) => `<a href="${h}" class="${k === cur ? "on" : ""}" style="--i:${i}"><span>0${i + 1}</span>${t}</a>`).join("")}</nav>
-  <a class="btn btn-p" href="${wa()}" target="_blank" rel="noopener">${WA_SVG} كلّمنا واتساب</a></div>`);
+  <a class="btn btn-p" href="${wa()}" target="_blank" rel="noopener">${WA_SVG} ${t("كلّمنا واتساب", "Chat on WhatsApp")}</a>
+  <a class="lang m" href="${altHref()}" hreflang="${EN ? "ar" : "en"}">${EN ? "النسخة العربية" : "English version"}</a></div>`);
 document.body.insertAdjacentHTML("beforeend", `
 <footer><div class="wrap">
   <div class="foot-grid">
-    <div><a class="brand" href="index.html"><img src="assets/img/logo.webp" alt=""><span>المسوق المطحون</span></a>
-      <p class="foot-about">وكالة تسويق متكاملة وأكاديمية تدريب بقيادة د. محمد حسين — بنبني أنظمة نمو، مش بوستات.</p></div>
-    <div><b>الصفحات</b>${LINKS.slice(1).map(([, h, t]) => `<a href="${h}">${t}</a>`).join("")}</div>
-    <div><b>تواصل</b><a href="${wa()}" target="_blank" rel="noopener" dir="ltr">${S.phoneIntl}</a><span dir="ltr">${S.phone}</span><span>${S.email}</span><span>مصر · ليبيا · السعودية والخليج</span></div>
+    <div><a class="brand" href="index.html"><img src="${B}assets/img/logo.webp" alt=""><span>${t("المسوق المطحون", "El Mat7oon")}</span></a>
+      <p class="foot-about">${t("وكالة تسويق متكاملة وأكاديمية تدريب بقيادة د. محمد حسين — بنبني أنظمة نمو، مش بوستات.", "A full-service marketing agency and training academy led by Dr. Mohamed Hussein — we build growth systems, not posts.")}</p></div>
+    <div><b>${t("الصفحات", "Pages")}</b>${LINKS.slice(1).map(([, h, t]) => `<a href="${h}">${t}</a>`).join("")}</div>
+    <div><b>${t("تواصل", "Contact")}</b><a href="${wa()}" target="_blank" rel="noopener" dir="ltr">${S.phoneIntl}</a><span dir="ltr">${S.phone}</span><span>${S.email}</span><span>${t("مصر · ليبيا · السعودية والخليج", "Egypt · Libya · KSA & the Gulf")}</span></div>
   </div>
-  <div class="foot"><span>© ${new Date().getFullYear()} المسوق المطحون. جميع الحقوق محفوظة.</span></div>
-  <div class="big-word">المطحون</div>
+  <div class="foot"><span>© ${new Date().getFullYear()} ${t("المسوق المطحون. جميع الحقوق محفوظة.", "El Mat7oon. All rights reserved.")}</span></div>
+  <div class="big-word">${t("المطحون", "MAT7OON")}</div>
 </div></footer>
 <a class="wa" href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">${WA_SVG}</a>`);
 
+addEventListener("hashchange", () => $$(".lang").forEach(a => a.href = altHref()));
 const burger = $("#burger"), mnav = $("#mnav");
 burger.onclick = () => { const o = document.body.classList.toggle("menu-open"); burger.setAttribute("aria-expanded", o); mnav.setAttribute("aria-hidden", !o); };
 addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("menu-open")) burger.click(); });
@@ -61,9 +66,9 @@ addEventListener("keydown", e => { if (e.key === "Escape" && document.body.class
 /* ---------- shared renderers ---------- */
 const workCard = (p, i = 0) => `
 <a class="work reveal" href="project.html#${p.id}" style="transition-delay:${(i % 3) * .1}s">
-  <div class="imgs"><img loading="lazy" src="assets/work/${p.imgs[0]}.webp" alt="">${p.imgs[1] ? `<img loading="lazy" src="assets/work/${p.imgs[1]}.webp" alt="">` : ""}</div>
+  <div class="imgs"><img loading="lazy" src="${B}assets/work/${p.imgs[0]}.webp" alt="">${p.imgs[1] ? `<img loading="lazy" src="${B}assets/work/${p.imgs[1]}.webp" alt="">` : ""}</div>
   <div class="ov">
-    <div class="cl">${p.logo ? `<img src="assets/clients/${p.logo}.webp" alt="">` : `<span class="mono">${esc(p.name.split(" ").map(w => w[0]).join(""))}</span>`}${esc(p.name)} · ${esc(p.sector)}</div>
+    <div class="cl">${p.logo ? `<img src="${B}assets/clients/${p.logo}.webp" alt="">` : `<span class="mono">${esc(p.name.split(" ").map(w => w[0]).join(""))}</span>`}${esc(p.name)} · ${esc(p.sector)}</div>
     <h3>${esc(p.title)}</h3>
     <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
   </div>
@@ -72,7 +77,7 @@ const workCard = (p, i = 0) => `
 
 function marquee() {
   const t = $("#track"); if (!t) return;
-  const h = S.clients.map(c => `<img src="assets/clients/${c.f}.webp" alt="${esc(c.n)}" title="${esc(c.n)}" loading="lazy">`).join("");
+  const h = S.clients.map(c => `<img src="${B}assets/clients/${c.f}.webp" alt="${esc(c.n)}" title="${esc(c.n)}" loading="lazy">`).join("");
   t.innerHTML = h + h;
 }
 
@@ -96,7 +101,7 @@ function academyTabs() {
        <span class="k">${t.en} · 0${i + 1}</span>
        <h3>${t.title}</h3><p>${t.desc}</p>
        <div class="who">${t.who.map(w => `<span>${w}</span>`).join("")}</div>
-       <a class="btn btn-a mag" target="_blank" rel="noopener" href="${wa("أهلاً، عايز أعرف تفاصيل مسار " + t.name + " في أكاديمية المطحون")}">احجز مكانك في المسار</a>
+       <a class="btn btn-a mag" target="_blank" rel="noopener" href="${wa(EN ? `Hi, I'd like details on the ${t.name} track at El Mat7oon Academy` : "أهلاً، عايز أعرف تفاصيل مسار " + t.name + " في أكاديمية المطحون")}">${EN ? "Book your seat" : "احجز مكانك في المسار"}</a>
      </div>
      <div class="mods">${t.mods.map((m, k) => `<div class="mod swap" style="animation-delay:${.08 * (k + 1)}s"><span class="i">0${k + 1}</span><div><h4>${m[0]}</h4><p>${m[1]}</p></div></div>`).join("")}</div>`;
     bindMag(panel);
@@ -134,66 +139,66 @@ const P = {
       <article class="svc reveal${s.isNew ? " svc-new" : ""}" id="svc-${i + 1}">
         <span class="svc-n">${String(i + 1).padStart(2, "0")}</span>
         <div class="ic">${svg(s.ic)}</div>
-        <div class="svc-b"><h3>${esc(s.t)}${s.isNew ? ' <em class="newtag">جديد</em>' : ""}</h3><p>${esc(s.d)}</p>
+        <div class="svc-b"><h3>${esc(s.t)}${s.isNew ? ` <em class="newtag">${t("جديد", "New")}</em>` : ""}</h3><p>${esc(s.d)}</p>
           <div class="tags">${s.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
         <div class="svc-c">
-          <a class="btn ${s.isNew ? "btn-a" : "btn-p"} mag" ${s.href ? `href="${s.href}"` : `href="${wa("أهلاً، عايز أطلب خدمة " + s.t)}" target="_blank" rel="noopener"`}>${s.href ? "استكشف الأكاديمية" : "اطلب الخدمة"}</a>
+          <a class="btn ${s.isNew ? "btn-a" : "btn-p"} mag" ${s.href ? `href="${s.href}"` : `href="${wa(t("أهلاً، عايز أطلب خدمة ", "Hi, I'd like to request: ") + s.t)}" target="_blank" rel="noopener"`}>${s.href ? t("استكشف الأكاديمية", "Explore the academy") : t("اطلب الخدمة", "Request this service")}</a>
         </div>
       </article>`).join("");
   },
   projects() {
     const f = $("#filters"), g = $("#grid");
     f.innerHTML = S.projectCats.map((c, i) => `<button class="${i ? "" : "on"}" data-k="${c.k}">${c.n}</button>`).join("");
-    const draw = k => { g.innerHTML = S.projects.filter(p => k === "all" || p.c === k).map(workCard).join("") || '<p class="empty">مفيش مشاريع في القسم ده لسه.</p>'; observe(g); };
+    const draw = k => { g.innerHTML = S.projects.filter(p => k === "all" || p.c === k).map(workCard).join("") || `<p class="empty">${t("مفيش مشاريع في القسم ده لسه.", "No projects in this category yet.")}</p>`; observe(g); };
     f.onclick = e => { const b = e.target.closest("button"); if (!b) return; $$("button", f).forEach(x => x.classList.toggle("on", x === b)); draw(b.dataset.k); };
     draw("all");
   },
   project() {
     const render = () => {
       const id = location.hash.slice(1), p = S.projects.find(x => x.id === id) || S.projects[0];
-      document.title = `${p.name} — ${p.title} | المسوق المطحون`;
+      document.title = `${p.name} — ${p.title} | ${t("المسوق المطحون", "El Mat7oon")}`;
       $("#pj").innerHTML = `
       <section class="phero pj-hero">
         <div class="wrap">
-          <nav class="crumbs reveal"><a href="index.html">الرئيسية</a><span>/</span><a href="projects.html">مشاريعنا</a><span>/</span><b>${esc(p.name)}</b></nav>
+          <nav class="crumbs reveal"><a href="index.html">${t("الرئيسية", "Home")}</a><span>/</span><a href="projects.html">${t("مشاريعنا", "Work")}</a><span>/</span><b>${esc(p.name)}</b></nav>
           <div class="pj-top">
             <div class="reveal">
-              <div class="cl big">${p.logo ? `<img src="assets/clients/${p.logo}.webp" alt="">` : `<span class="mono">WM</span>`}<div><b>${esc(p.name)}</b><span>${esc(p.sector)}</span></div></div>
+              <div class="cl big">${p.logo ? `<img src="${B}assets/clients/${p.logo}.webp" alt="">` : `<span class="mono">WM</span>`}<div><b>${esc(p.name)}</b><span>${esc(p.sector)}</span></div></div>
               <h1 class="ph1">${esc(p.title)}</h1>
               <p class="sub">${esc(p.desc)}</p>
-              <div class="meta"><div><small>القطاع</small><b>${esc(p.sector)}</b></div><div><small>اللي اتعمل</small><div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div></div></div>
+              <div class="meta"><div><small>${t("القطاع", "Sector")}</small><b>${esc(p.sector)}</b></div><div><small>${t("اللي اتعمل", "What we did")}</small><div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div></div></div>
             </div>
-            <div class="pj-cover reveal"><img src="assets/work/${p.imgs[0]}.webp" alt="${esc(p.name)}"></div>
+            <div class="pj-cover reveal"><img src="${B}assets/work/${p.imgs[0]}.webp" alt="${esc(p.name)}"></div>
           </div>
         </div>
       </section>
       <section class="sec" style="padding-top:20px">
         <div class="wrap">
-          <div class="head reveal"><div><span class="eyebrow">من المشروع</span><h2>الشغل اللي اتنفذ</h2></div></div>
-          <div class="gallery">${p.imgs.map((m, i) => `<button class="gi reveal" data-src="assets/work/${m}.webp" style="transition-delay:${i * .08}s"><img loading="lazy" src="assets/work/${m}.webp" alt="${esc(p.name)} ${i + 1}"></button>`).join("")}</div>
+          <div class="head reveal"><div><span class="eyebrow">${t("من المشروع", "From the project")}</span><h2>${t("الشغل اللي اتنفذ", "The work")}</h2></div></div>
+          <div class="gallery">${p.imgs.map((m, i) => `<button class="gi reveal" data-src="${B}assets/work/${m}.webp" style="transition-delay:${i * .08}s"><img loading="lazy" src="${B}assets/work/${m}.webp" alt="${esc(p.name)} ${i + 1}"></button>`).join("")}</div>
         </div>
       </section>
       <section class="sec" style="padding-top:20px">
         <div class="wrap">
-          <div class="head reveal"><div><span class="eyebrow">مشاريع تانية</span><h2>شوف كمان</h2></div><a class="btn btn-g mag" href="projects.html">كل المشاريع</a></div>
+          <div class="head reveal"><div><span class="eyebrow">${t("مشاريع تانية", "More projects")}</span><h2>${t("شوف كمان", "Keep exploring")}</h2></div><a class="btn btn-g mag" href="projects.html">${t("كل المشاريع", "All projects")}</a></div>
           <div class="works">${S.projects.filter(x => x.id !== p.id).slice(0, 3).map(workCard).join("")}</div>
         </div>
       </section>`;
       observe($("#pj")); bindMag($("#pj")); scrollTo(0, 0);
     };
     render(); addEventListener("hashchange", render);
-    const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = '<img alt=""><button aria-label="إغلاق">×</button>'; document.body.appendChild(lb);
+    const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = `<img alt=""><button aria-label="${t("إغلاق", "Close")}">×</button>`; document.body.appendChild(lb);
     document.addEventListener("click", e => { const g = e.target.closest(".gi"); if (g) { $("img", lb).src = g.dataset.src; lb.classList.add("open"); } else if (e.target.closest(".lb")) lb.classList.remove("open"); });
     addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
   },
   clients() {
     const f = $("#ind"), g = $("#cgrid");
     const count = k => S.clients.filter(c => c.i === k).length;
-    f.innerHTML = `<button class="on" data-k="all">الكل <i>${S.clients.length}</i></button>` + S.industries.map(n => `<button data-k="${n.k}">${n.n} <i>${count(n.k)}</i></button>`).join("");
+    f.innerHTML = `<button class="on" data-k="all">${t("الكل", "All")} <i>${S.clients.length}</i></button>` + S.industries.map(n => `<button data-k="${n.k}">${n.n} <i>${count(n.k)}</i></button>`).join("");
     const draw = k => {
       g.innerHTML = S.clients.filter(c => k === "all" || c.i === k).map((c, i) => `
         <${c.p ? `a href="project.html#${c.p}"` : "div"} class="ctile reveal" style="transition-delay:${(i % 4) * .05}s">
-          <img loading="lazy" src="assets/clients/${c.f}.webp" alt="${esc(c.n)}"><b>${esc(c.n)}</b><span>${esc(c.s)}</span>${c.p ? `<em>شوف المشروع ${svg("arrow", 2)}</em>` : ""}
+          <img loading="lazy" src="${B}assets/clients/${c.f}.webp" alt="${esc(c.n)}"><b>${esc(c.n)}</b><span>${esc(c.s)}</span>${c.p ? `<em>${t("شوف المشروع", "View project")} ${svg("arrow", 2)}</em>` : ""}
         </${c.p ? "a" : "div"}>`).join("");
       observe(g);
     };
@@ -208,14 +213,14 @@ function results() {
   const el = $("#results"); if (!el) return;
   el.innerHTML = S.results.map((r, i) => `
     <${r.p ? `a href="project.html#${r.p}"` : "div"} class="res reveal" style="transition-delay:${i * .1}s">
-      <div class="res-top"><img src="assets/clients/${r.f}.webp" alt=""><b>${esc(r.n)}</b></div>
+      <div class="res-top"><img src="${B}assets/clients/${r.f}.webp" alt=""><b>${esc(r.n)}</b></div>
       <div class="res-big">${esc(r.big)}</div><p>${esc(r.d)}</p>
     </${r.p ? "a" : "div"}>`).join("");
 }
 function homeWork() { const el = $("#homeWork"); if (el) el.innerHTML = S.projects.slice(0, 3).map(workCard).join(""); }
 function servicesBrief() {
   const el = $("#svcBrief"); if (!el) return;
-  el.innerHTML = S.services.map((s, i) => `<a class="srow reveal" href="services.html#svc-${i + 1}"><span>${String(i + 1).padStart(2, "0")}</span>${svg(s.ic)}<b>${esc(s.t)}</b>${s.isNew ? '<em class="newtag">جديد</em>' : ""}${svg("arrow", 2)}</a>`).join("");
+  el.innerHTML = S.services.map((s, i) => `<a class="srow reveal" href="services.html#svc-${i + 1}"><span>${String(i + 1).padStart(2, "0")}</span>${svg(s.ic)}<b>${esc(s.t)}</b>${s.isNew ? `<em class="newtag">${t("جديد", "New")}</em>` : ""}${svg("arrow", 2)}</a>`).join("");
 }
 
 /* ---------- motion ---------- */
