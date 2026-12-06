@@ -15,7 +15,7 @@ timing), not brand assets, copy, logos, or images.
 | 1 | **MotionSites** | https://motionsites.ai/ | Ready-made prompts for animated / 3D websites, video backgrounds, hero sections built for AI coding tools |
 | 2 | **Land-book** | https://land-book.com/ | Landing page gallery filterable by type: SaaS, Portfolio, Agency, Startup |
 | 3 | **60fps** | https://60fps.design/ | Real app UI animations recorded frame by frame (onboarding, gestures, transitions, empty states) — use for motion timing and easing |
-| 5 | **Recent Design** (formerly Godly) | https://recent.design/ | Curated, award-level web design inspiration |
+| 4 | **Recent Design** (formerly Godly) | https://recent.design/ | Curated, award-level web design inspiration |
 
 Extra (has structured access through Firecrawl's `curated-design` provider):
 **Curated** — https://curated.design/ — web design gallery filterable by industry and style.
@@ -44,6 +44,5 @@ Extra (has structured access through Firecrawl's `curated-design` provider):
 
 ## Notes
 
-- Source #4 from the original list was not captured; add it to the table when known.
 - Some galleries gate content behind sign-in or Pro plans; if a page is locked,
   move to the next source instead of trying to bypass it.
