@@ -5,280 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المسوق المطحون | وكالة نمو وأكاديمية تدريب</title>
 <meta name="description" content="المسوق المطحون — وكالة تسويق متكاملة وأكاديمية تدريب في التسويق والذكاء الاصطناعي والمهارات الناعمة والإدارة، بقيادة د. محمد حسين وخبرة 26+ سنة.">
+<meta property="og:title" content="المسوق المطحون | وكالة نمو وأكاديمية تدريب">
+<meta property="og:description" content="المسوق المطحون — وكالة تسويق متكاملة وأكاديمية تدريب في التسويق والذكاء الاصطناعي والمهارات الناعمة والإدارة، بقيادة د. محمد حسين وخبرة 26+ سنة.">
+<meta property="og:image" content="assets/img/founder.webp">
 <meta name="theme-color" content="#050B0A">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#050B0A; --bg2:#08120F; --card:#0B1714; --line:rgba(234,244,241,.09); --line2:rgba(234,244,241,.16);
-  --text:#EAF4F1; --muted:#8FA6A1; --mint:#5CF2C4; --teal:#13858C; --amber:#FFB547; --wa:#25D366;
-  --r:22px; --ease:cubic-bezier(.22,1,.36,1);
-  --f-h:"Almarai",system-ui,sans-serif; --f-b:"IBM Plex Sans Arabic",system-ui,sans-serif; --f-n:"Space Grotesk","Almarai",sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--f-b);font-size:17px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{width:min(1200px,92vw);margin-inline:auto}
-::selection{background:var(--mint);color:#04110D}
-
-/* grain + glow */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.55}
-
-/* nav */
-.nav{position:fixed;top:18px;inset-inline:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
-.nav-in{pointer-events:auto;display:flex;align-items:center;gap:28px;padding:10px 10px 10px 22px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(8,18,15,.62);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);transition:transform .5s var(--ease)}
-.nav.hide .nav-in{transform:translateY(-130%)}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-h);font-weight:800;font-size:16px}
-.brand img{width:34px;height:34px;border-radius:10px;object-fit:contain;background:#fff;padding:3px}
-.nav-links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
-.nav-links a{position:relative;transition:color .25s}
-.nav-links a:hover{color:var(--text)}
-.nav-links a.new::after{content:"جديد";position:absolute;top:-12px;inset-inline-start:-14px;font-size:10px;padding:0 6px;border-radius:99px;background:var(--amber);color:#1a1100;font-weight:700;line-height:16px}
-.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15.5px;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s;will-change:transform;white-space:nowrap}
-.btn-p{background:var(--mint);color:#03130E;box-shadow:0 0 0 0 rgba(92,242,196,.4)}
-.btn-p:hover{box-shadow:0 10px 40px -8px rgba(92,242,196,.6)}
-.btn-g{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
-.btn-g:hover{background:rgba(255,255,255,.08)}
-.btn svg{width:18px;height:18px}
-.nav .btn{padding:10px 18px;font-size:14px}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:140px 0 90px;overflow:hidden;isolation:isolate}
-#orb{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(to top,var(--bg),transparent);z-index:-1}
-.hero-grid{position:absolute;inset:0;z-index:-2;opacity:.35;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
-  mask-image:radial-gradient(ellipse 60% 55% at 50% 45%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 45%,#000 30%,transparent 75%)}
-.hero-c{text-align:center;max-width:1180px}
-.chip{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border:1px solid var(--line2);border-radius:99px;background:rgba(8,18,15,.6);backdrop-filter:blur(8px);font-size:14px;color:var(--muted)}
-.chip b{font-weight:600;color:#03130E;background:var(--mint);border-radius:99px;padding:1px 10px;font-size:12.5px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.35}}
-h1{font-family:var(--f-h);font-weight:800;font-size:clamp(34px,6.2vw,84px);line-height:1.18;letter-spacing:-.01em;margin:26px 0 22px}
-h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
-h1 .w{display:inline-block;white-space:nowrap;transform:translateY(105%);opacity:0;transition:transform 1.1s var(--ease),opacity 1.1s var(--ease)}
-.ready h1 .w{transform:none;opacity:1}
-.grad{background:linear-gradient(100deg,var(--mint) 10%,#B9FFE9 45%,var(--amber) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.strike{position:relative;color:var(--muted)}
-.strike::after{content:"";position:absolute;inset-inline:0;top:55%;height:.08em;background:var(--amber);transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease) 1.2s}
-.ready .strike::after{transform:scaleX(1)}
-.lead{font-size:clamp(16px,1.6vw,20px);color:var(--muted);max-width:720px;margin:0 auto 36px}
-.fade{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.ready .fade{opacity:1;transform:none}
-.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.float{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line2);border-radius:18px;background:rgba(11,23,20,.7);backdrop-filter:blur(14px);font-size:14px;
-  animation:bob 7s ease-in-out infinite}
-.float strong{font-family:var(--f-n);font-size:22px;color:var(--mint);line-height:1}
-.float span{color:var(--muted);line-height:1.3}
-.f1{top:26%;inset-inline-start:5%}
-.f2{bottom:22%;inset-inline-end:6%;animation-delay:-3s}
-.f3{top:22%;inset-inline-end:8%;animation-delay:-5s}
-.f3 strong{color:var(--amber)}
-@keyframes bob{50%{transform:translateY(-14px)}}
-.scroll-cue{position:absolute;bottom:26px;left:50%;translate:-50% 0;width:26px;height:42px;border:1.5px solid var(--line2);border-radius:20px}
-.scroll-cue::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--mint);animation:cue 1.8s var(--ease) infinite}
-@keyframes cue{to{transform:translateY(14px);opacity:0}}
-
-/* marquee */
-.marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.track img{height:58px;width:58px;object-fit:contain;background:#fff;padding:5px;border-radius:14px;opacity:.7;filter:saturate(.4);transition:opacity .3s,filter .3s,transform .4s var(--ease)}
-.track img:hover{filter:none;opacity:1;transform:translateY(-4px)}
-@keyframes mq{to{transform:translateX(50%)}}
-
-/* sections */
-section{position:relative}
-.sec{padding:130px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-n);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
-.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
-h2{font-family:var(--f-h);font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.2;margin:16px 0 18px}
-.sub{color:var(--muted);max-width:640px;font-size:18px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
-.stat{padding:38px 30px;border-inline-start:1px solid var(--line)}
-.stat:first-child{border:0}
-.stat .n{font-family:var(--f-n);font-weight:700;font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:-.03em;direction:ltr;display:inline-block}
-.stat .n em{font-style:normal;color:var(--mint)}
-.stat p{color:var(--muted);margin-top:10px;font-size:15px}
-
-/* services bento */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{--mx:50%;--my:50%;position:relative;padding:30px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;isolation:isolate;
-  transition:transform .5s var(--ease),border-color .3s}
-.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;
-  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(92,242,196,.13),transparent 45%)}
-.card:hover{border-color:var(--line2)}
-.card:hover::before{opacity:1}
-.card .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(92,242,196,.08);border:1px solid rgba(92,242,196,.2);color:var(--mint);margin-bottom:22px}
-.card .ic svg{width:24px;height:24px}
-.card h3{font-family:var(--f-h);font-size:21px;margin-bottom:8px}
-.card p{color:var(--muted);font-size:15.5px}
-.card .num{position:absolute;top:22px;inset-inline-end:24px;font-family:var(--f-n);font-size:13px;color:var(--muted);opacity:.6}
-.span2{grid-column:span 2}
-.card.big{min-height:360px;display:flex;flex-direction:column;justify-content:flex-end}
-.card.big .viz{position:absolute;inset:0;z-index:-2;opacity:.9}
-.bars{position:absolute;top:34px;inset-inline-end:60px;display:flex;align-items:end;gap:8px;height:120px;z-index:-1}
-.bars i{width:16px;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,rgba(19,133,140,.5),var(--mint));transform-origin:bottom;transform:scaleY(.1);transition:transform 1.2s var(--ease)}
-.in .bars i{transform:scaleY(1)}
-.chat{position:absolute;top:54px;inset-inline:26px;display:flex;flex-direction:column;gap:8px;z-index:-1}
-.chat span{align-self:flex-start;max-width:78%;padding:8px 14px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.06);font-size:13.5px;color:var(--text);opacity:0;transform:translateY(8px);transition:all .6s var(--ease)}
-.chat span.me{align-self:flex-end;background:rgba(37,211,102,.16);border-radius:14px 14px 4px 14px}
-.in .chat span{opacity:1;transform:none}
-.in .chat span:nth-child(2){transition-delay:.5s}.in .chat span:nth-child(3){transition-delay:1s}
-
-/* academy */
-.academy{background:radial-gradient(1200px 600px at 80% 0%,rgba(255,181,71,.07),transparent 60%),radial-gradient(900px 500px at 10% 30%,rgba(92,242,196,.07),transparent 60%),var(--bg2);border-block:1px solid var(--line);overflow:hidden}
-.academy .eyebrow{color:var(--amber)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.25);width:max-content;max-width:100%;margin-bottom:36px;position:relative}
-.tab{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted);transition:color .3s}
-.tab.on{color:#140D00}
-.tab svg{width:18px;height:18px}
-.pill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--amber);transition:left .5s var(--ease),width .5s var(--ease);z-index:0}
-.track-panel{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
-.tp-main{position:relative;padding:44px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,rgba(255,181,71,.08),rgba(11,23,20,.9) 45%);overflow:hidden;min-height:460px;display:flex;flex-direction:column}
-.tp-main .big-ic{position:absolute;top:-30px;inset-inline-end:-30px;width:240px;height:240px;color:rgba(255,181,71,.08)}
-.tp-main .k{font-family:var(--f-n);color:var(--amber);font-size:14px;letter-spacing:.14em}
-.tp-main h3{font-family:var(--f-h);font-size:clamp(28px,3vw,40px);line-height:1.25;margin:12px 0 14px}
-.tp-main p{color:var(--muted);max-width:480px}
-.who{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px}
-.who span{font-size:13.5px;padding:6px 14px;border-radius:99px;border:1px solid var(--line2);color:var(--text)}
-.tp-main .btn{margin-top:auto;align-self:flex-start}
-.mods{display:flex;flex-direction:column;gap:10px}
-.mod{display:flex;gap:18px;align-items:flex-start;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(11,23,20,.7);transition:border-color .3s,transform .5s var(--ease),background .3s}
-.mod:hover{border-color:rgba(255,181,71,.4);transform:translateX(-6px);background:rgba(20,30,26,.9)}
-.mod .i{flex:none;font-family:var(--f-n);font-size:14px;color:var(--amber);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(255,181,71,.3)}
-.mod h4{font-family:var(--f-h);font-size:17.5px;margin-bottom:2px}
-.mod p{color:var(--muted);font-size:14.5px;line-height:1.6}
-.swap{animation:swap .6s var(--ease)}
-@keyframes swap{from{opacity:0;transform:translateY(14px)}}
-.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
-.fmt{padding:24px;border:1px dashed var(--line2);border-radius:18px}
-.fmt b{display:block;font-family:var(--f-h);font-size:17px;margin:12px 0 4px}
-.fmt p{font-size:14.5px;color:var(--muted);line-height:1.6}
-.fmt svg{width:26px;height:26px;color:var(--amber)}
-
-/* work */
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.work{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:4/5;display:block}
-.work .imgs{position:absolute;inset:0}
-.work .imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .8s}
-.work .imgs img+img{opacity:0}
-.work:hover .imgs img:first-child{opacity:0;transform:scale(1.06)}
-.work:hover .imgs img+img{opacity:1;transform:scale(1.04)}
-.work .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,9,8,.95) 8%,rgba(3,9,8,.2) 55%,transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
-.work .cl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-.work .cl img{width:34px;height:34px;border-radius:9px;background:#fff;object-fit:contain;padding:2px}
-.work h3{font-family:var(--f-h);font-size:22px;line-height:1.35;margin:12px 0}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:12.5px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
-.work .go{position:absolute;top:20px;inset-inline-end:20px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#03130E;transform:scale(0) rotate(-45deg);transition:transform .5s var(--ease)}
-.work:hover .go{transform:scale(1) rotate(0)}
-
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);position:relative}
-.steps .bar{position:absolute;top:-1px;inset-inline-start:0;height:2px;background:linear-gradient(90deg,var(--amber),var(--mint));width:0;transition:width 2.2s var(--ease)}
-.in .bar{width:100%}
-.step{padding:34px 26px 0 26px}
-.step .s{font-family:var(--f-n);font-size:64px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1px var(--line2)}
-.step h4{font-family:var(--f-h);font-size:20px;margin:16px 0 6px}
-.step p{color:var(--muted);font-size:15.5px}
-
-/* founder */
-.founder{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
-.f-img{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line);background:radial-gradient(circle at 50% 30%,rgba(92,242,196,.25),transparent 60%),var(--card)}
-.f-img img{width:100%;height:100%;object-fit:cover;object-position:top}
-.ring{position:absolute;inset:-40px;pointer-events:none}
-.ring text{font-family:var(--f-n);font-size:11px;letter-spacing:.3em;fill:var(--mint)}
-.badge{position:absolute;bottom:22px;inset-inline-start:22px;padding:14px 18px;border-radius:18px;background:rgba(5,11,10,.75);backdrop-filter:blur(12px);border:1px solid var(--line2)}
-.badge b{font-family:var(--f-n);font-size:34px;color:var(--amber);line-height:1}
-.badge span{display:block;font-size:13.5px;color:var(--muted)}
-.quote{font-family:var(--f-h);font-size:clamp(26px,3.2vw,42px);line-height:1.4;margin:18px 0 22px}
-.quote em{font-style:normal;color:var(--mint)}
-.sig{display:flex;align-items:center;gap:14px;margin-top:30px}
-.sig b{font-family:var(--f-h);font-size:18px;display:block}
-.sig span{color:var(--muted);font-size:14.5px}
-
-/* cta */
-.cta{position:relative;overflow:hidden;border-radius:36px;padding:100px 40px;text-align:center;border:1px solid var(--line2);
-  background:radial-gradient(700px 300px at 50% 120%,rgba(92,242,196,.35),transparent 70%),radial-gradient(500px 250px at 85% -10%,rgba(255,181,71,.18),transparent 70%),var(--card)}
-.cta h2{font-size:clamp(34px,5.4vw,72px);max-width:900px;margin-inline:auto}
-.cta .sub{margin:0 auto 36px}
-.cta .ctas{margin-top:10px}
-
-footer{padding:60px 0 40px;color:var(--muted);font-size:14.5px}
-.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:36px}
-.foot nav{display:flex;gap:22px;flex-wrap:wrap}
-.foot a:hover{color:var(--text)}
-.big-word{font-family:var(--f-h);font-weight:800;font-size:clamp(60px,15vw,220px);line-height:1;text-align:center;letter-spacing:-.02em;margin-top:40px;
-  background:linear-gradient(to bottom,rgba(234,244,241,.14),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
-
-.wa{position:fixed;bottom:22px;inset-inline-start:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);transition:transform .35s var(--ease)}
-.wa:hover{transform:scale(1.08)}
-.wa svg{width:30px;height:30px;color:#fff}
-.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.4s infinite}
-@keyframes ring{to{transform:scale(1.6);opacity:0}}
-
-/* responsive */
-@media (max-width:1020px){
-  .nav-links{display:none}
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .track-panel,.founder{grid-template-columns:1fr}
-  .formats,.stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3){border-inline-start:0}
-  .stat:nth-child(n+3){border-top:1px solid var(--line)}
-  .works{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .float{display:none}
-}
-@media (max-width:640px){
-  body{font-size:16px}
-  .sec{padding:90px 0}
-  .bento,.works,.steps,.formats{grid-template-columns:1fr}
-  .span2{grid-column:auto}
-  .tp-main{padding:30px}
-  .nav-in{gap:14px;padding-inline-start:14px}
-  .brand span{display:none}
-  .cta{padding:70px 22px}
-  .tabs{border-radius:22px}
-  h1{font-size:clamp(26px,7.6vw,34px)}
-  .chip{font-size:12.5px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  h1 .w,.fade,.reveal{opacity:1;transform:none}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top"><img src="assets/img/logo.webp" alt="المسوق المطحون"><span>المسوق المطحون</span></a>
-    <nav class="nav-links">
-      <a href="#services">الخدمات</a>
-      <a class="new" href="#academy">الأكاديمية</a>
-      <a href="#work">شغلنا</a>
-      <a href="#process">إزاي بنشتغل</a>
-      <a href="#about">مين إحنا</a>
-    </nav>
-    <a class="btn btn-p mag" href="https://wa.me/201550069683" target="_blank" rel="noopener">ابدأ مشروعك</a>
-  </div>
-</header>
-
+<body data-page="home">
 <main id="top">
 <!-- HERO -->
 <section class="hero">
@@ -337,46 +74,46 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14.5px}
     </div>
 
     <div class="bento">
-      <a class="card big span2 reveal" href="https://elmat7oon-agency.com/services.html#svc-4">
+      <a class="card big span2 reveal" href="services.html#svc-4">
         <div class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:45%;transition-delay:.1s"></i><i style="height:40%;transition-delay:.2s"></i><i style="height:62%;transition-delay:.3s"></i><i style="height:78%;transition-delay:.4s"></i><i style="height:100%;transition-delay:.5s"></i></div>
         <span class="num">04</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
         <h3>الإعلانات الممولة</h3>
         <p>حملات Meta وTikTok وGoogle مبنية على أرقام — استهداف، اختبار، وتحسين مستمر لتكلفة العميل.</p>
       </a>
-      <a class="card reveal" href="https://elmat7oon-agency.com/services.html#svc-1">
+      <a class="card reveal" href="services.html#svc-1">
         <span class="num">01</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
         <h3>المحتوى والسوشيال</h3><p>استراتيجية محتوى وإدارة صفحات بصوت البراند.</p>
       </a>
-      <a class="card reveal" href="https://elmat7oon-agency.com/services.html#svc-2">
+      <a class="card reveal" href="services.html#svc-2">
         <span class="num">02</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16M4 12h16"/></svg></div>
         <h3>التصميم والهوية</h3><p>هوية بصرية وتصميمات حملات تتشاف من بعيد.</p>
       </a>
-      <a class="card reveal" href="https://elmat7oon-agency.com/services.html#svc-3">
+      <a class="card reveal" href="services.html#svc-3">
         <span class="num">03</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div>
         <h3>الفيديو والريلز</h3><p>تصوير ومونتاج ريلز بتوقف السكرول.</p>
       </a>
-      <a class="card reveal" href="https://elmat7oon-agency.com/services.html#svc-5">
+      <a class="card reveal" href="services.html#svc-5">
         <span class="num">05</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
         <h3>المواقع والمتاجر</h3><p>مواقع ومتاجر سريعة مصممة عشان تبيع.</p>
       </a>
-      <a class="card big span2 reveal" href="https://elmat7oon-agency.com/services.html#svc-7">
+      <a class="card big span2 reveal" href="services.html#svc-7">
         <div class="chat" aria-hidden="true"><span class="me">عندكم الزيت ده بكام؟ 👀</span><span>أهلاً بيك! السعر 450ج والشحن مجاني النهارده 🎁</span><span class="me">تمام، عايز أطلب</span></div>
         <span class="num">07</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M2 13h3M19 13h3"/></svg></div>
         <h3>الأتمتة و AI Agents</h3>
         <p>موظف مبيعات ذكي على الواتساب والماسنجر بيرد ويقفل أوردرات 24/7.</p>
       </a>
-      <a class="card reveal" href="https://elmat7oon-agency.com/services.html#svc-6">
+      <a class="card reveal" href="services.html#svc-6">
         <span class="num">06</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 11h4M19 9v4"/></svg></div>
         <h3>أنظمة CRM</h3><p>كل عميل متسجل ومتابع لحد ما يشتري.</p>
       </a>
-      <a class="card reveal" href="https://elmat7oon-agency.com/services.html#svc-8">
+      <a class="card reveal" href="services.html#svc-8">
         <span class="num">08</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
         <h3>الخطة والاستراتيجية</h3><p>خريطة نمو واضحة قبل أي جنيه يتصرف.</p>
@@ -409,6 +146,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14.5px}
       <div class="fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="m10 8 5 2.5-5 2.5zM8 21h8"/></svg><b>أونلاين لايف</b><p>من أي مكان في مصر وليبيا والخليج.</p></div>
       <div class="fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg><b>كوتشينج 1:1</b><p>جلسات خاصة لأصحاب البيزنس والمديرين.</p></div>
     </div>
+    <div class="ctas reveal" style="margin-top:34px"><a class="btn btn-a mag" href="academy.html">استكشف الأكاديمية كاملة</a></div>
   </div>
 </section>
 
@@ -420,37 +158,17 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14.5px}
         <span class="eyebrow">Selected work · شغلنا</span>
         <h2>قصص نمو<br>بتتشاف بالعين.</h2>
       </div>
-      <a class="btn btn-g mag" href="https://elmat7oon-agency.com/projects.html">كل المشاريع</a>
+      <a class="btn btn-g mag" href="projects.html">كل المشاريع</a>
     </div>
-    <div class="works">
-      <a class="work reveal" href="https://elmat7oon-agency.com/project.html?id=velora">
-        <div class="imgs"><img loading="lazy" src="assets/work/velora3.webp" alt=""><img loading="lazy" src="assets/work/velora1.webp" alt=""></div>
-        <div class="ov">
-          <div class="cl"><img src="assets/clients/velora.webp" alt="">Velora Kiss · تجميل وعناية</div>
-          <h3>إطلاق خط زيوت المساج بهوية فاخرة</h3>
-          <div class="tags"><span>تصوير منتجات</span><span>تصميمات حملات</span><span>AI Agent واتساب</span></div>
-        </div>
-        <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M8 7h9v9"/></svg></span>
-      </a>
-      <a class="work reveal" href="https://elmat7oon-agency.com/project.html?id=guarobow" style="transition-delay:.1s">
-        <div class="imgs"><img loading="lazy" src="assets/work/guarobow2.webp" alt=""><img loading="lazy" src="assets/work/guarobow1.webp" alt=""></div>
-        <div class="ov">
-          <div class="cl"><img src="assets/clients/guarobow.webp" alt="">The Guarobow · منتجات</div>
-          <h3>"الأمان إحساس" — قصة براند بصرية</h3>
-          <div class="tags"><span>محتوى Lifestyle</span><span>تصميمات</span><span>AI Agent</span></div>
-        </div>
-        <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M8 7h9v9"/></svg></span>
-      </a>
-      <a class="work reveal" href="https://elmat7oon-agency.com/project.html?id=lappetito" style="transition-delay:.2s">
-        <div class="imgs"><img loading="lazy" src="assets/work/lappetito2.webp" alt=""><img loading="lazy" src="assets/work/lappetito1.webp" alt=""></div>
-        <div class="ov">
-          <div class="cl"><img src="assets/clients/lappetito.webp" alt="">L'Appetito · مطاعم وكاترينج</div>
-          <h3>أكل بيتشاف قبل ما يتاكل</h3>
-          <div class="tags"><span>تصوير أكل</span><span>محتوى سوشيال</span><span>ريلز</span></div>
-        </div>
-        <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M8 7h9v9"/></svg></span>
-      </a>
-    </div>
+    <div class="works" id="homeWork"></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="eyebrow">Results · نتايج</span><h2>أرقام بتتكلم.</h2></div><a class="btn btn-g mag" href="clients.html">كل العملاء</a></div>
+    <div class="results" id="results"></div>
   </div>
 </section>
 
@@ -488,7 +206,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14.5px}
         <div><b>د. محمد حسين</b><span>المؤسس · استشاري تسويق ومدرّب</span></div>
       </div>
       <div class="ctas" style="justify-content:flex-start;margin-top:30px">
-        <a class="btn btn-g mag" href="https://elmat7oon-agency.com/about.html">اعرف أكتر عنّا</a>
+        <a class="btn btn-g mag" href="about.html">اعرف أكتر عنّا</a>
       </div>
     </div>
   </div>
@@ -509,154 +227,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14.5px}
   </div>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <a class="brand" href="#top"><img src="assets/img/logo.webp" alt=""><span>المسوق المطحون</span></a>
-      <nav>
-        <a href="https://elmat7oon-agency.com/services.html">الخدمات</a>
-        <a href="#academy">الأكاديمية</a>
-        <a href="https://elmat7oon-agency.com/projects.html">المشاريع</a>
-        <a href="https://elmat7oon-agency.com/clients.html">العملاء</a>
-        <a href="https://elmat7oon-agency.com/contact.html">تواصل معنا</a>
-      </nav>
-      <span>© <span id="yr"></span> المسوق المطحون · مصر · ليبيا · الخليج</span>
-    </div>
-    <div class="big-word">المطحون</div>
-  </div>
-</footer>
-
-<a class="wa" href="https://wa.me/201550069683" target="_blank" rel="noopener" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg>
-</a>
-
-<script>
-const fine=matchMedia('(pointer:fine)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* ---------- data ---------- */
-const CL="assets/clients/";
-const clients=["velora","guarobow","ganga","gena","smartsteps","lappetito","wataneya","edupower","elnada","elrahman","enwan","allinone","awany","horus","mubarmij","afiedah","yumyum","lami","dstore","raa"];
-const ICON={
-  mk:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/>',
-  ai:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/>',
-  ss:'<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
-  mg:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
-};
-const tracks=[
-  {id:"mk",name:"التسويق",en:"MARKETING TRACK",title:"تسويق رقمي بيجيب مبيعات — مش لايكات.",
-   desc:"من بناء الاستراتيجية لحد إدارة الحملات وقراءة الأرقام. نفس المنهجية اللي بنشغّل بيها براندات عملائنا.",
-   who:["أصحاب البيزنس","فرق التسويق","المسوقين الفري لانس","الطلبة والخريجين"],
-   mods:[["استراتيجية التسويق وبناء البراند","تحليل السوق، الجمهور، والتموضع وخطة نمو واضحة."],["صناعة المحتوى والسوشيال ميديا","كتابة إعلانية، ريلز، وخطط محتوى بتبيع."],["الإعلانات الممولة باحتراف","Meta وTikTok وGoogle — من الإعداد للتحسين."],["التحليلات وقياس العائد","KPIs، تتبع التحويلات، وقرارات مبنية على داتا."]]},
-  {id:"ai",name:"الذكاء الاصطناعي",en:"AI TRACK",title:"خلّي الـ AI يشتغل لك مش ضدك.",
-   desc:"تطبيق عملي لأدوات الذكاء الاصطناعي في التسويق والمبيعات والإدارة اليومية — توفير وقت وزيادة إنتاجية من أول أسبوع.",
-   who:["المديرين","فرق المبيعات","صنّاع المحتوى","رواد الأعمال"],
-   mods:[["أساسيات الـ AI وهندسة البرومبت","إزاي تكتب أوامر تطلع نتايج احترافية."],["الـ AI في المحتوى والتصميم والفيديو","إنتاج محتوى أسرع بجودة أعلى."],["بناء AI Agents وأتمتة الشغل","شات بوت مبيعات، ردود آلية، وربط الأدوات ببعض."],["الـ AI في التحليل واتخاذ القرار","تحليل بيانات وتقارير وأفكار في دقايق."]]},
-  {id:"ss",name:"المهارات الناعمة",en:"SOFT SKILLS TRACK",title:"المهارة اللي بتفرق بين موظف وقائد.",
-   desc:"تدريب تفاعلي على مهارات التواصل والإقناع والعرض والعمل الجماعي — اللي بتأثر في كل اجتماع وكل صفقة.",
-   who:["الموظفين الجدد","فرق خدمة العملاء","فرق المبيعات","القيادات الوسطى"],
-   mods:[["التواصل الفعّال والذكاء العاطفي","اسمع صح، اتكلم صح، واتعامل مع أي شخصية."],["الإقناع والتفاوض والبيع","تقنيات عملية تقفل بيها صفقات أكتر."],["العرض والتقديم والكاريزما","Presentation يشد الانتباه ويوصّل الرسالة."],["إدارة الوقت والعمل تحت ضغط","إنتاجية أعلى بتوتر أقل."]]},
-  {id:"mg",name:"الإدارة والقيادة",en:"MANAGEMENT TRACK",title:"إدارة بتبني فرق… وفرق بتبني شركات.",
-   desc:"برنامج للمديرين وأصحاب الشركات لبناء أنظمة إدارة واضحة، وقيادة فرق عالية الأداء، وتحويل الخطط لنتايج.",
-   who:["أصحاب الشركات","المديرين التنفيذيين","مديري الأقسام","قادة الفرق"],
-   mods:[["القيادة وبناء فرق عالية الأداء","تحفيز، تفويض، ومتابعة من غير ما تكون micro-manager."],["التخطيط الاستراتيجي وإدارة الأهداف","OKRs وKPIs ومتابعة التنفيذ."],["إدارة المشاريع والعمليات","أنظمة وإجراءات تخلي الشغل يمشي من غيرك."],["اتخاذ القرار وإدارة التغيير","قرارات أسرع وأدق في وقت الأزمات والنمو."]]}
-];
-
-/* ---------- marquee ---------- */
-const track=document.getElementById('track');
-const imgs=clients.map(c=>`<img src="${CL}${c}.webp" alt="" loading="lazy">`).join('');
-track.innerHTML=imgs+imgs;
-
-/* ---------- academy tabs ---------- */
-const tabs=document.getElementById('tabs'),pill=document.getElementById('pill'),panel=document.getElementById('panel');
-tracks.forEach((t,i)=>{
-  const b=document.createElement('button');
-  b.className='tab'+(i?'':' on');b.setAttribute('role','tab');b.dataset.i=i;
-  b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${ICON[t.id]}</svg>${t.name}`;
-  b.onclick=()=>select(i);tabs.appendChild(b);
-});
-function movePill(){const on=tabs.querySelector('.tab.on');pill.style.left=on.offsetLeft+'px';pill.style.width=on.offsetWidth+'px'}
-let cur=-1,timer;
-function select(i,auto){
-  if(i===cur)return;cur=i;const t=tracks[i];
-  tabs.querySelectorAll('.tab').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
-  movePill();
-  panel.innerHTML=`
-   <div class="tp-main swap">
-     <svg class="big-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">${ICON[t.id]}</svg>
-     <span class="k">${t.en} · 0${i+1}</span>
-     <h3>${t.title}</h3><p>${t.desc}</p>
-     <div class="who">${t.who.map(w=>`<span>${w}</span>`).join('')}</div>
-     <a class="btn btn-p mag" style="background:var(--amber)" target="_blank" rel="noopener" href="https://wa.me/201550069683?text=${encodeURIComponent('أهلاً، عايز أعرف تفاصيل مسار '+t.name+' في أكاديمية المطحون')}">احجز مكانك في المسار</a>
-   </div>
-   <div class="mods">${t.mods.map((m,k)=>`<div class="mod swap" style="animation-delay:${.08*(k+1)}s"><span class="i">0${k+1}</span><div><h4>${m[0]}</h4><p>${m[1]}</p></div></div>`).join('')}</div>`;
-  bindMag(panel);
-  if(!auto)clearInterval(timer);
-}
-select(0,true);
-addEventListener('resize',movePill);document.fonts&&document.fonts.ready.then(movePill);
-timer=setInterval(()=>select((cur+1)%tracks.length,true),7000);
-panel.addEventListener('mouseenter',()=>clearInterval(timer));
-
-/* ---------- reveal + counters ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
-  e.target.querySelectorAll('.cnt').forEach(c=>{
-    const to=+c.dataset.to,t0=performance.now(),d=1800;
-    (function f(t){const p=Math.min((t-t0)/d,1);c.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)})(t0);
-  });
-}),{threshold:.18});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* ---------- spotlight cards ---------- */
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{
-  const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');
-}));
-
-/* ---------- magnetic buttons ---------- */
-function bindMag(root){if(!fine||reduce)return;root.querySelectorAll('.mag').forEach(b=>{
-  b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`};
-  b.onpointerleave=()=>b.style.transform='';
-})}
-bindMag(document);
-
-/* ---------- nav hide on scroll ---------- */
-let ly=0;const nav=document.getElementById('nav');
-addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('hide',y>ly&&y>300);ly=y},{passive:true});
-
-/* ---------- particle orb (canvas) ---------- */
-(function(){
-  const cv=document.getElementById('orb'),ctx=cv.getContext('2d');let W,H,dpr,R;
-  const N=innerWidth<700?900:1700,pts=[];
-  for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=Math.PI*(3-Math.sqrt(5))*i;
-    pts.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r,n:Math.random()})}
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*(W<700?.42:.36)}
-  size();addEventListener('resize',size);
-  let mx=0,my=0,tx=0,ty=0,rot=0,visible=true;
-  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
-  new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(cv);
-  function frame(t){
-    requestAnimationFrame(frame);if(!visible)return;
-    mx+=(tx-mx)*.04;my+=(ty-my)*.04;rot+=reduce?0:.0018;
-    ctx.clearRect(0,0,W,H);
-    const cx=W/2,cy=H*.47,ay=rot+mx*.8,ax=.35+my*.5,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax);
-    const time=t*.001;
-    for(const p of pts){
-      const wob=1+.06*Math.sin(time*1.4+p.y*6+p.n*6);
-      let x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca,y=p.y*cb-z*sb;z=p.y*sb+z*cb;
-      const s=2.8/(2.8-z),px=cx+x*R*wob*s,py=cy+y*R*wob*s,a=(z+1.2)/2.2;
-      const warm=p.n>.93;
-      ctx.fillStyle=warm?`rgba(255,181,71,${a*.95})`:`rgba(${92+a*80|0},242,${196+a*30|0},${a*.85})`;
-      const sz=(warm?2.1:1.4)*s*(.6+a*.6);
-      ctx.fillRect(px,py,sz,sz);
-    }
-  }
-  requestAnimationFrame(frame);
-})();
-
-document.getElementById('yr').textContent=new Date().getFullYear();
-requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),80));
-/* word stagger */
-document.querySelectorAll('h1 .w').forEach((w,i)=>w.style.transitionDelay=(.12+i*.09)+'s');
-</script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
