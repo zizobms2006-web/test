@@ -19,6 +19,7 @@ Otherwise it has to be installed on the machine that runs Claude Code (the user'
 1. Download the build for the OS from the latest release: https://github.com/storytold/effectcraft/releases
    Compare its SHA-256 with `SHA256SUMS.txt` from the same release before running it.
    - Windows: run the MSI. It installs the app and `effectcraft-cli`, but does **not** add the CLI to PATH: add its install folder to PATH.
+     The MSI puts it at `C:\Program Files\ArtCraft\EffectCraft\effectcraft-cli.exe` (seen with v0.26.0).
    - macOS: also download the separate `effectcraft-cli` ZIP; the app alone has no CLI.
    - Linux: the deb/rpm put `effectcraft-cli` on PATH.
 2. Check: `effectcraft-cli --version`
