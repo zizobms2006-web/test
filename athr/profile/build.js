@@ -147,7 +147,7 @@ const head = (num, ar, enLabel, theme) => `
 const foot = (n) => `
   <footer class="foot">
     <span class="fl">${en('ATHAR')} <i>|</i> أثر</span>
-    <span class="fm">${en('Company Profile 2026')}</span>
+    <span class="fm">${en('Company Profile 2027')}</span>
     <span class="fr">${en(String(n).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0'))}</span>
   </footer>`;
 const page = (cls, n, inner) => `<section class="page ${cls}" data-n="${n}">${inner}${n > 1 ? foot(n) : ''}</section>`;
@@ -160,7 +160,7 @@ P.push(page('navy cover', 1, `
   <div class="cv-trail">${footsteps()}</div>
   <div class="cv-frame"></div>
   <div class="cv-top">
-    ${en('Company Profile 2026', 'kicker')}
+    ${en('Company Profile 2027', 'kicker')}
     ${en('Benghazi · Libya', 'kicker dim')}
   </div>
   <div class="cv-main">
@@ -533,7 +533,7 @@ const HTML = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>Athar | أثر — Company Profile 2026</title>
+<title>Athar | أثر — Company Profile 2027</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -552,7 +552,7 @@ fs.writeFileSync(path.join(OUT, 'athar-company-profile.html'), HTML);
   await p.goto('file://' + path.join(OUT, 'athar-company-profile.html'), { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   await p.emulateMedia({ media: 'print' });
-  await p.pdf({ path: path.join(OUT, 'Athar-Company-Profile-2026.pdf'), width: '297mm', height: '210mm', printBackground: true, preferCSSPageSize: true });
+  await p.pdf({ path: path.join(OUT, 'Athar-Company-Profile-2027.pdf'), width: '297mm', height: '210mm', printBackground: true, preferCSSPageSize: true });
   // overflow audit: anything spilling past its page, or text clipped in its box
   const issues = await p.evaluate(() => {
     const out = [];

@@ -1,6 +1,6 @@
-# Athar | أثر — Company Profile 2026
+# Athar | أثر — Company Profile 2027
 
-- `out/Athar-Company-Profile-2026.pdf` — 10 pages, A4 landscape, for sending to clients.
+- `out/Athar-Company-Profile-2027.pdf` — 10 pages, A4 landscape, for sending to clients.
 - `out/athar-company-profile.html` — the same profile as one self-contained HTML file (images embedded; fonts from Google Fonts).
 - `build.js` — source. Edit text here, then run `node athr/profile/build.js` to rebuild both files.
   It also prints any element that spills off its page or into the footer.
