@@ -23,7 +23,7 @@ export const Reel: React.FC = () => (
         <B />
       </Sequence>
     ))}
-    <TopLogo hideFrom={TL.beats.b6.from} />
+    <TopLogo showFrom={TL.fps} hideFrom={TL.beats.b6.from} />
     <Subtitles />
   </AbsoluteFill>
 );
