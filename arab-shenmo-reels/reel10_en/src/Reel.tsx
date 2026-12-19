@@ -30,10 +30,14 @@ const PortraitCard: React.FC<{src: string; startFrom?: number; dur: number; w?: 
 };
 
 /** Landscape clip in a rounded white card on cream. */
-const CardClip: React.FC<{src: string; startFrom?: number; top?: number; freezeAt?: number; dur: number; tilt?: number; w?: number}> = ({src, startFrom = 0, top = 560, freezeAt, dur, tilt, w = 980}) => {
+/** punch: reframe (snap zoom) at `at` seconds so the picture changes at least every 2.5 s */
+type Punch = {at: number; scale: number; origin: string};
+const CardClip: React.FC<{src: string; startFrom?: number; top?: number; freezeAt?: number; dur: number; tilt?: number; w?: number; punch?: Punch}> = ({src, startFrom = 0, top = 560, freezeAt, dur, tilt, w = 980, punch}) => {
   const frame = useCurrentFrame();
-  const z = interpolate(frame, [0, f(dur)], [1.0, 1.06], {extrapolateRight: 'clamp'});
-  const vid = <OffthreadVideo muted src={staticFile(src)} startFrom={startFrom} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />;
+  const base = interpolate(frame, [0, f(dur)], [1.0, 1.06], {extrapolateRight: 'clamp'});
+  const p = punch ? interpolate(frame, [f(punch.at), f(punch.at) + 3], [1, punch.scale], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}) : 1;
+  const z = base * p;
+  const vid = <OffthreadVideo muted src={staticFile(src)} startFrom={startFrom} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`, transformOrigin: punch?.origin ?? '50% 50%'}} />;
   return (
     <>
       <CreamBg seed={startFrom} />
@@ -46,8 +50,11 @@ const CardClip: React.FC<{src: string; startFrom?: number; top?: number; freezeA
 
 /* ---------- Beat 1: the real stopwatch starts ---------- */
 // punch-in toward the stopwatch on the first frames, then a slow creep
-const b1Zoom = (frame: number) =>
-  frame < 4 ? interpolate(frame, [0, 3], [1.0, 1.1], {easing: Easing.out(Easing.cubic)}) : interpolate(frame, [4, f(b1.dur)], [1.1, 1.14]);
+const b1Zoom = (frame: number) => {
+  if (frame < 4) return interpolate(frame, [0, 3], [1.0, 1.1], {easing: Easing.out(Easing.cubic)});
+  if (frame < f(1.45)) return interpolate(frame, [4, f(1.45)], [1.1, 1.12]);
+  return interpolate(frame, [f(1.45), f(1.45) + 3, f(b1.dur)], [1.12, 1.26, 1.28], {easing: Easing.out(Easing.cubic)});
+};
 const Beat1: React.FC = () => (
   <>
     <PortraitCard src="tc_a.mp4" dur={b1.dur} w={900} y0={250} zoom={b1Zoom} origin="35% 75%" minScale={0.94} tilt={-1.5} />
@@ -62,7 +69,7 @@ const Beat1: React.FC = () => (
 /* ---------- Beat 2 ---------- */
 const Beat2: React.FC = () => (
   <>
-    <CardClip src="bf_a.mp4" dur={b2.dur} />
+    <CardClip src="bf_a.mp4" dur={b2.dur} punch={{at: wordAt(b2, 'rushing'), scale: 1.2, origin: '52% 45%'}} />
     <Headline top={250} size={128} words={[
       {t: 'مش', color: C.pink, at: wordAt(b2, 'rushing')},
       {t: 'سباق', color: C.orange, brush: C.yellow, at: wordAt(b2, 'rushing') + 0.07},
@@ -120,7 +127,7 @@ const Beat3: React.FC = () => {
 /* ---------- Beat 4: every child at their own pace ---------- */
 const Beat4: React.FC = () => (
   <>
-    <CardClip src="bt_a.mp4" dur={b4.dur} top={470} w={900} />
+    <CardClip src="bt_a.mp4" dur={b4.dur} top={470} w={900} punch={{at: wordAt(b4, 'and'), scale: 1.18, origin: '42% 50%'}} />
     <Headline top={250} size={122} words={[
       {t: 'كل', color: C.sky, at: wordAt(b4, 'Every')},
       {t: 'طفل', color: C.orange, at: wordAt(b4, 'Every') + 0.07},
@@ -172,7 +179,7 @@ const Beat6: React.FC = () => {
   const at = B6_FREEZE / 30;
   return (
     <>
-      <CardClip src="bf_b.mp4" dur={b6.dur} freezeAt={B6_FREEZE} />
+      <CardClip src="bf_b.mp4" dur={b6.dur} freezeAt={B6_FREEZE} punch={{at: B6_FREEZE / 30, scale: 1.14, origin: '48% 40%'}} />
       {frozen ? <AbsoluteFill style={{background: 'white', opacity: interpolate(frame, [B6_FREEZE, B6_FREEZE + 5], [0.35, 0], {extrapolateRight: 'clamp'})}} /> : null}
       <CheckMark x={880} y={760} size={230} at={at} />
       <Sticker kind="star" x={110} y={480} size={96} at={at + 0.15} />
