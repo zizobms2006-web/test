@@ -110,7 +110,7 @@ Cream background with small coloured rings and a soft bounce-in:
 3. Deliver:
    - `out/ArabShenmo_2026-11_Reel_13_EN.mp4`
    - `out/ArabShenmo_2026-11_Reel_13_EN_cover.jpg` (1080x1920, strongest real frame, headline «التطوّر بالتدريب»)
-   - `out/reel13_en_en.srt` and `out/reel13_en_ar.srt`
+   - `out/reel13_en.srt` and `out/reel13_ar.srt`
    - `out/reel13_en_voice.wav`
 4. Commit the project and `out/` to this branch and push it. Keep `node_modules/` and `build/` out of git.
 5. Report the final duration, the voice model used, and the list of photos and clips shown, so that I can confirm parents' consent.
