@@ -7,6 +7,33 @@ Zoom rule: final pixel scale = cover-scale × zoom ≤ 1.0 (never above native s
 
 Rotation is applied. Intermediates are in `public/media/` (H.264 crf 10, all-intra, bt709, native size and fps).
 
+## Final usage (what the rendered reels actually use)
+
+The "Place" columns in the tables below are the first plan. The final cut is the one listed here (the source of truth is `src/reels/*.ts`).
+
+### Matte (Yukon), 26.5s
+| Time (s) | Scene | Shots | Plates |
+|---|---|---|---|
+| 0–2.12 | HexReveal | 5108 (fade from black) → 5123 | CSRT tracked patch (both) |
+| 2.12–4.75 | Orbit | 5122 → 5121 → 5119 → 5109 | 5122/5121/5119 tracked; 5109 has no plate |
+| 4.75–8.55 | HexCluster | main 5125, then 5126 (anchored to the top so the plate stays out); cells 5107 (headlight, zoom 2.2 = 1.0 native), 5106, 5105 | out of frame |
+| 8.55–16.95 | OfferStage | IMG_3674.jpg Ken Burns | static patch + blur on reflected plate |
+| 16.95–20.45 | SplitStack | 5060 (film install), wheel.mp4 (wheels), 5101 (landscape, headlight/side band) | none in the band windows |
+| 20.45–26.5 | LogoCTA | 3D logo, matte finish | — |
+
+### Gloss (Lexus), 31.0s (VO at natural speed)
+| Time (s) | Scene | Shots (all HLG→SDR, rate 0.85 unless noted) | Plates/faces |
+|---|---|---|---|
+| 0–2.28 | HexReveal | 3341 squeegee (fade from black) → 3338 water spray | none visible |
+| 2.28–5.04 | Orbit | photos 3360 → 3363 → 3365 (rear) → 3344 hood | static patches; face in 3363 blurred |
+| 5.04–7.8 | HeroFull | 3342 hood film with water | none |
+| 7.8–12.95 | SplitStack | 3337 water (rate 1.0), 3343 squeegee, 3344 later section, tighter crop | none |
+| 12.95–21.44 | OfferStage | photo 3359 Ken Burns | static patch |
+| 21.44–24.85 | HexCluster | main 3340 (crop keeps the bystander at the right edge out); cells 3339 polisher, 3331 cover removal, 3333 roof film | none |
+| 24.85–31.0 | LogoCTA | 3D logo, gloss/clearcoat finish | — |
+
+Not used: 3358 (plate through the whole clip), 3346 (people's legs), 3335, 3366, 3357, the edited reel copy. Interior / nano footage: none exists in either folder.
+
 ## Yukon (matte), all SDR bt709
 
 | File | Native / fps / dur | Description | Best section (s) | Max zoom (full frame) | Place in matte reel | Final zoom = scale × frame |

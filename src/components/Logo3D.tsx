@@ -66,7 +66,10 @@ export const Logo3D: React.FC<{ finish: "matte" | "gloss"; faceFrame: number; wi
   const frame = useCurrentFrame();
   const { shield, text } = useMemo(buildGeometries, []);
   const turn = interpolate(frame, [0, faceFrame], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.45, 0.05, 0.25, 1) });
-  const rotY = (-70 * Math.PI) / 180 * turn;
+  // gentle idle sway once the logo faces the camera and the shine has passed, so the end card never freezes
+  const idle = Math.max(0, frame - faceFrame - 30);
+  const swayIn = interpolate(idle, [0, 20], [0, 1], { extrapolateRight: "clamp" });
+  const rotY = (-70 * Math.PI) / 180 * turn + swayIn * 0.07 * Math.sin(idle / 22);
   const scale = (width / VB_W) * (0.86 + 0.14 * (1 - turn));
   // one shine pass right after the logo faces the camera
   const shine = interpolate(frame, [faceFrame + 2, faceFrame + 26], [-1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.45, 0, 0.55, 1) });
