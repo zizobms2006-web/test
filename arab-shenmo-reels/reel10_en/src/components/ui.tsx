@@ -104,11 +104,11 @@ export const Subtitle: React.FC<{text: string; from: number; to: number; top?: n
   return (
     <div style={{position: 'absolute', left: 90, right: 90, top, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${y}px)`}}>
       <div
-        dir="ltr"
+        dir="rtl"
         style={{
-          fontFamily: LATIN,
+          fontFamily: AR_BODY,
           fontWeight: 700,
-          fontSize: 40,
+          fontSize: 42,
           lineHeight: 1.5,
           color: 'white',
           background: 'rgba(53,44,77,0.86)',
@@ -166,7 +166,7 @@ export const CreamBg: React.FC<{seed?: number}> = ({seed = 0}) => {
     [1000, 1480, 52, C.pink],
     [960, 1800, 30, C.yellow],
     [150, 1830, 26, C.teal],
-    [540, 120, 22, C.yellow],
+    [330, 100, 20, C.yellow],
   ] as const;
   return (
     <AbsoluteFill style={{background: C.cream}}>

@@ -185,7 +185,7 @@ const Beat6: React.FC = () => {
       <CheckMark x={880} y={760} size={230} at={at} />
       <Sticker kind="star" x={110} y={480} size={96} at={at + 0.15} />
       <Sticker kind="heart" x={930} y={1240} size={90} at={at + 0.3} />
-      <Headline top={230} size={96} words={[
+      <Headline top={240} size={96} words={[
         {t: 'Understanding', color: C.teal, brush: C.yellow, at: wordAt(b6, 'understanding')},
         {t: 'before', color: C.pink, at: wordAt(b6, 'understanding') + 0.08},
         {t: 'speed', color: C.orange, at: wordAt(b6, 'understanding') + 0.16},
@@ -197,22 +197,19 @@ const Beat6: React.FC = () => {
 /* ---------- Beat 7 ---------- */
 const Beat7: React.FC = () => <EndCard headlineAt={wordAt(b7, 'free')} whatsAt={wordAt(b7, 'WhatsApp')} />;
 
-export const B5_SUB = ['With steady practice, clear steps,', 'and tools like the abacus, kids can grow more confident with numbers.'];
-// burned-in subtitles = the English voiceover, word for word
-const SUB_EN: Record<number, string> = {
-  1: 'Ready? Start the timer!',
-  2: "But this challenge isn't about rushing your child.",
-  3: "It's about reading the question, focusing on each step, and answering calmly.",
-  4: "Every child starts at their own pace, and that's okay.",
-  6: "At Arab Shenmo, we don't start with speed. We start with understanding and focus.",
+export const B5_SUB = ['ومع التدريب المستمر، وخطوات واضحة،', 'وأدوات زي الأباكس، الطفل بيتعامل مع الأرقام بثقة أكبر'];
+
+// the long V5 line is split in two cues so each burned-in subtitle stays at 2 lines or less
+const SPLIT: Record<number, {at: string; nth?: number; parts: [string, string]}> = {
+  5: {at: 'tools', parts: [B5_SUB[0], B5_SUB[1]]},
 };
 
-// long lines are split in two cues so each burned-in subtitle stays at 2 lines or less
-const SPLIT: Record<number, {at: string; nth?: number; parts: [string, string]}> = {
-  3: {at: 'focusing', parts: ["It's about reading the question,", 'focusing on each step, and answering calmly.']},
-  5: {at: 'tools', parts: [B5_SUB[0], B5_SUB[1]]},
-  6: {at: 'We', nth: 1, parts: ["At Arab Shenmo, we don't start with speed.", 'We start with understanding and focus.']},
-};
+/** Arab Shenmo logo, always at the top (above the headline zone); the end card shows its own big logo */
+const TopLogo: React.FC = () => (
+  <div style={{position: 'absolute', left: 0, right: 0, top: 28, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>
+    <Img src={staticFile('logo.png')} style={{height: 182, width: 'auto'}} />
+  </div>
+);
 
 const BEAT_COMPONENTS = [Beat1, Beat2, Beat3, Beat4, Beat5, Beat6, Beat7];
 
@@ -229,11 +226,14 @@ export const Reel: React.FC = () => (
               <Subtitle text={SPLIT[b.id].parts[1]} from={wordAt(b, SPLIT[b.id].at, SPLIT[b.id].nth)} to={Math.min(b.dur, voEnd(b) + 0.35)} />
             </>
           ) : b.id !== 7 ? (
-            <Subtitle text={SUB_EN[b.id]} from={b.voOff} to={Math.min(b.dur, voEnd(b) + 0.35)} top={b.id === 1 ? 1440 : 1370} />
+            <Subtitle text={b.sub} from={b.voOff} to={Math.min(b.dur, voEnd(b) + 0.35)} top={b.id === 1 ? 1440 : 1370} />
           ) : null}
         </Sequence>
       );
     })}
+    <Sequence durationInFrames={f(b7.start)} name="Top logo">
+      <TopLogo />
+    </Sequence>
   </AbsoluteFill>
 );
 
@@ -246,5 +246,6 @@ export const Cover: React.FC = () => (
       {t: 'challenge', color: C.orange, at: -1},
     ]} />
     <Sticker kind="star" x={960} y={440} size={110} at={-1} />
+    <TopLogo />
   </AbsoluteFill>
 );
