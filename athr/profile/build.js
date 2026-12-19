@@ -77,7 +77,7 @@ function trail({ w, h, pts, n = 9, size = 1, rings = 4, opacity = 1, dotted = tr
 const GRAIN = `url("${dataUri('grain-dark.png')}")`;
 const GRAIN_LIGHT = `url("${dataUri('grain-light.png')}")`;
 
-const TOTAL = 11;
+const TOTAL = 10;
 const en = (t, cls = '') => `<span class="en ${cls}" dir="ltr" lang="en">${t}</span>`;
 const ltr = t => `<bdi dir="ltr" class="ltr">${t}</bdi>`;
 
@@ -249,20 +249,6 @@ P.push(page('navy ind', 8, `
     <div class="in in-more">${ICON.more}<h3>ومجالك أنت؟</h3>${en('Your industry? Let’s talk.', 'mini')}</div>
   </div>`));
 
-// 9 · portfolio placeholder
-P.push(page('paper port', 9, `
-  ${head('07', 'أعمالنا', 'Portfolio')}
-  <div class="pf-flag">${en('PLACEHOLDER')} · مكان مخصص لصور الأعمال، يتعبّى لاحقًا</div>
-  <div class="pf-grid">
-    ${[1, 2, 3, 4, 5, 6].map(i => `<figure class="pf pf${i}">
-      <div class="pf-in">
-        <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 18l5.5-5 4 3.5 3-2.5 4.5 4"/></svg>
-        <span>صورة ${['١', '٢', '٣', '٤', '٥', '٦'][i - 1]}</span>${en('Image 0' + i, 'mini')}
-      </div>
-      <figcaption>${en('Project name · Category', 'mini')}</figcaption>
-    </figure>`).join('')}
-  </div>`));
-
 // 10 · packages
 const PKG = [
   ['انطلاقة', 'Start', 'لمشروع يبي يبدا صح.', ['إدارة فيسبوك وانستقرام', 'تصاميم ومحتوى شهري', 'تقرير شهري مختصر']],
@@ -270,8 +256,8 @@ const PKG = [
   ['أثر برو', 'Athar Pro', 'حل متكامل لعلامة تبي تتصدّر.', ['كل اللي في «نمو»', 'هوية بصرية أو تطويرها', 'بوت ذكي ونظام CRM', 'موقع أو متجر إلكتروني', 'مدير حساب مخصص']],
   ['على مقاسك', 'Custom', 'اختار الخدمات اللي تبيها بس.', ['أي خدمة من خدماتنا', 'تدريب لفريقك', 'مشاريع لمرة وحدة']],
 ];
-P.push(page('navy pkg', 10, `
-  ${head('08', 'الباقات', 'Packages')}
+P.push(page('navy pkg', 9, `
+  ${head('07', 'الباقات', 'Packages')}
   <div class="pk-grid">
     ${PKG.map(([a, e, t, li], i) => `<div class="pk ${i === 2 ? 'pk-hi' : ''}">
       ${en(e, 'pk-en')}
@@ -286,7 +272,7 @@ P.push(page('navy pkg', 10, `
   </div>`));
 
 // 11 · contact / back cover
-P.push(page('navy back', 11, `
+P.push(page('navy back', 10, `
   <div class="bk-trail">${trail({ w: 900, h: 400, pts: [[890, 380], [640, 390], [560, 140], [260, 120]], n: 10, size: 1.6, rings: 5, opacity: .75 })}</div>
   <div class="bk-grid">
     <div class="bk-cta">
