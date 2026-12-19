@@ -1,0 +1,642 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "total": 1030,
+ "beats": {
+  "b1": {
+   "from": 0,
+   "dur": 102,
+   "line": "V1",
+   "voFrom": 24,
+   "voStartSec": 0.8,
+   "voUseSec": 1.84,
+   "words": [
+    {
+     "w": "Progress",
+     "start": 34,
+     "end": 36
+    },
+    {
+     "w": "doesn't",
+     "start": 37,
+     "end": 43
+    },
+    {
+     "w": "happen",
+     "start": 45,
+     "end": 53
+    },
+    {
+     "w": "in",
+     "start": 54,
+     "end": 58
+    },
+    {
+     "w": "one",
+     "start": 59,
+     "end": 65
+    },
+    {
+     "w": "shot.",
+     "start": 67,
+     "end": 79
+    }
+   ]
+  },
+  "b2": {
+   "from": 102,
+   "dur": 156,
+   "line": "V2",
+   "voFrom": 105,
+   "voStartSec": 3.5,
+   "voUseSec": 4.5,
+   "words": [
+    {
+     "w": "It",
+     "start": 107,
+     "end": 107
+    },
+    {
+     "w": "happens",
+     "start": 109,
+     "end": 117
+    },
+    {
+     "w": "when",
+     "start": 118,
+     "end": 119
+    },
+    {
+     "w": "a",
+     "start": 121,
+     "end": 122
+    },
+    {
+     "w": "child",
+     "start": 124,
+     "end": 134
+    },
+    {
+     "w": "tries,",
+     "start": 136,
+     "end": 153
+    },
+    {
+     "w": "gets",
+     "start": 154,
+     "end": 158
+    },
+    {
+     "w": "it",
+     "start": 159,
+     "end": 160
+    },
+    {
+     "w": "wrong,",
+     "start": 162,
+     "end": 182
+    },
+    {
+     "w": "fixes",
+     "start": 184,
+     "end": 194
+    },
+    {
+     "w": "it,",
+     "start": 195,
+     "end": 206
+    },
+    {
+     "w": "and",
+     "start": 207,
+     "end": 211
+    },
+    {
+     "w": "tries",
+     "start": 212,
+     "end": 218
+    },
+    {
+     "w": "again...",
+     "start": 219,
+     "end": 230
+    }
+   ]
+  },
+  "b3": {
+   "from": 258,
+   "dur": 207,
+   "line": "V3",
+   "voFrom": 262,
+   "voStartSec": 8.75,
+   "voUseSec": 6.4,
+   "words": [
+    {
+     "w": "With",
+     "start": 267,
+     "end": 267
+    },
+    {
+     "w": "the",
+     "start": 268,
+     "end": 270
+    },
+    {
+     "w": "abacus,",
+     "start": 271,
+     "end": 294
+    },
+    {
+     "w": "a",
+     "start": 296,
+     "end": 298
+    },
+    {
+     "w": "number",
+     "start": 300,
+     "end": 308
+    },
+    {
+     "w": "is",
+     "start": 310,
+     "end": 313
+    },
+    {
+     "w": "more",
+     "start": 315,
+     "end": 322
+    },
+    {
+     "w": "than",
+     "start": 323,
+     "end": 327
+    },
+    {
+     "w": "ink",
+     "start": 329,
+     "end": 334
+    },
+    {
+     "w": "on",
+     "start": 335,
+     "end": 337
+    },
+    {
+     "w": "paper.",
+     "start": 339,
+     "end": 363
+    },
+    {
+     "w": "It's",
+     "start": 364,
+     "end": 368
+    },
+    {
+     "w": "something",
+     "start": 369,
+     "end": 378
+    },
+    {
+     "w": "they",
+     "start": 379,
+     "end": 382
+    },
+    {
+     "w": "can",
+     "start": 384,
+     "end": 387
+    },
+    {
+     "w": "see,",
+     "start": 390,
+     "end": 409
+    },
+    {
+     "w": "move,",
+     "start": 412,
+     "end": 426
+    },
+    {
+     "w": "and",
+     "start": 427,
+     "end": 430
+    },
+    {
+     "w": "focus",
+     "start": 433,
+     "end": 445
+    },
+    {
+     "w": "on.",
+     "start": 447,
+     "end": 454
+    }
+   ]
+  },
+  "b4": {
+   "from": 465,
+   "dur": 145,
+   "line": "V4",
+   "voFrom": 470,
+   "voStartSec": 15.65,
+   "voUseSec": 4.08,
+   "words": [
+    {
+     "w": "At",
+     "start": 472,
+     "end": 472
+    },
+    {
+     "w": "Arab",
+     "start": 473,
+     "end": 479
+    },
+    {
+     "w": "Shenmo,",
+     "start": 481,
+     "end": 496
+    },
+    {
+     "w": "children",
+     "start": 497,
+     "end": 506
+    },
+    {
+     "w": "learn",
+     "start": 506,
+     "end": 510
+    },
+    {
+     "w": "one",
+     "start": 512,
+     "end": 518
+    },
+    {
+     "w": "step",
+     "start": 519,
+     "end": 525
+    },
+    {
+     "w": "at",
+     "start": 526,
+     "end": 527
+    },
+    {
+     "w": "a",
+     "start": 528,
+     "end": 530
+    },
+    {
+     "w": "time,",
+     "start": 531,
+     "end": 549
+    },
+    {
+     "w": "in",
+     "start": 550,
+     "end": 554
+    },
+    {
+     "w": "a",
+     "start": 555,
+     "end": 556
+    },
+    {
+     "w": "class",
+     "start": 557,
+     "end": 563
+    },
+    {
+     "w": "that",
+     "start": 564,
+     "end": 568
+    },
+    {
+     "w": "cheers",
+     "start": 570,
+     "end": 580
+    },
+    {
+     "w": "them",
+     "start": 581,
+     "end": 585
+    },
+    {
+     "w": "on.",
+     "start": 587,
+     "end": 592
+    }
+   ]
+  },
+  "b5": {
+   "from": 610,
+   "dur": 161,
+   "line": "V5",
+   "voFrom": 620,
+   "voStartSec": 20.65,
+   "voUseSec": 4.4,
+   "words": [
+    {
+     "w": "Every",
+     "start": 625,
+     "end": 627
+    },
+    {
+     "w": "child",
+     "start": 628,
+     "end": 636
+    },
+    {
+     "w": "starts",
+     "start": 638,
+     "end": 646
+    },
+    {
+     "w": "from",
+     "start": 646,
+     "end": 648
+    },
+    {
+     "w": "a",
+     "start": 650,
+     "end": 651
+    },
+    {
+     "w": "different",
+     "start": 651,
+     "end": 658
+    },
+    {
+     "w": "point.",
+     "start": 660,
+     "end": 680
+    },
+    {
+     "w": "What",
+     "start": 680,
+     "end": 684
+    },
+    {
+     "w": "matters",
+     "start": 686,
+     "end": 696
+    },
+    {
+     "w": "is",
+     "start": 700,
+     "end": 706
+    },
+    {
+     "w": "getting",
+     "start": 707,
+     "end": 713
+    },
+    {
+     "w": "the",
+     "start": 714,
+     "end": 716
+    },
+    {
+     "w": "journey",
+     "start": 717,
+     "end": 725
+    },
+    {
+     "w": "right.",
+     "start": 727,
+     "end": 752
+    }
+   ]
+  },
+  "b6": {
+   "from": 771,
+   "dur": 259,
+   "line": "V6",
+   "voFrom": 780,
+   "voStartSec": 26.0,
+   "voUseSec": 3.84,
+   "words": [
+    {
+     "w": "Want",
+     "start": 784,
+     "end": 785
+    },
+    {
+     "w": "to",
+     "start": 786,
+     "end": 787
+    },
+    {
+     "w": "see",
+     "start": 788,
+     "end": 792
+    },
+    {
+     "w": "it",
+     "start": 793,
+     "end": 794
+    },
+    {
+     "w": "for",
+     "start": 795,
+     "end": 797
+    },
+    {
+     "w": "yourself?",
+     "start": 798,
+     "end": 823
+    },
+    {
+     "w": "Message",
+     "start": 825,
+     "end": 835
+    },
+    {
+     "w": "us",
+     "start": 837,
+     "end": 840
+    },
+    {
+     "w": "on",
+     "start": 842,
+     "end": 846
+    },
+    {
+     "w": "WhatsApp",
+     "start": 847,
+     "end": 852
+    },
+    {
+     "w": "and",
+     "start": 853,
+     "end": 857
+    },
+    {
+     "w": "book",
+     "start": 858,
+     "end": 862
+    },
+    {
+     "w": "a",
+     "start": 864,
+     "end": 866
+    },
+    {
+     "w": "free",
+     "start": 867,
+     "end": 871
+    },
+    {
+     "w": "trial",
+     "start": 873,
+     "end": 881
+    },
+    {
+     "w": "class.",
+     "start": 883,
+     "end": 895
+    }
+   ]
+  }
+ },
+ "subs": [
+  {
+   "text": "التطوّر مش بيحصل في لقطة واحدة",
+   "from": 32,
+   "to": 87
+  },
+  {
+   "text": "بيحصل لما الطفل يحاول،",
+   "from": 105,
+   "to": 152
+  },
+  {
+   "text": "ويغلط، ويصحّح، ويرجع يجرّب تاني",
+   "from": 152,
+   "to": 238
+  },
+  {
+   "text": "مع الأباكس، الرقم مش بس مكتوب على ورقة..",
+   "from": 265,
+   "to": 362
+  },
+  {
+   "text": "ده حاجة بيشوفها ويحرّكها ويركّز فيها",
+   "from": 362,
+   "to": 462
+  },
+  {
+   "text": "في عرب شينمو، الطفل بيتعلّم خطوة خطوة،",
+   "from": 470,
+   "to": 548
+  },
+  {
+   "text": "في جو بيشجّعه",
+   "from": 548,
+   "to": 600
+  },
+  {
+   "text": "كل طفل بيبدأ من نقطة..",
+   "from": 623,
+   "to": 678
+  },
+  {
+   "text": "والمهم إن الرحلة تبقى صح",
+   "from": 678,
+   "to": 760
+  },
+  {
+   "text": "حابين تشوفوا التجربة؟",
+   "from": 782,
+   "to": 823
+  },
+  {
+   "text": "كلّمونا على واتساب واحجزوا حصة تجريبية مجانية",
+   "from": 823,
+   "to": 903
+  }
+ ],
+ "subsEn": [
+  {
+   "text": "Progress doesn't happen in one shot.",
+   "from": 32,
+   "to": 87
+  },
+  {
+   "text": "It happens when a child tries,",
+   "from": 105,
+   "to": 152
+  },
+  {
+   "text": "gets it wrong, fixes it, and tries again.",
+   "from": 152,
+   "to": 238
+  },
+  {
+   "text": "With the abacus, a number is more than ink on paper.",
+   "from": 265,
+   "to": 362
+  },
+  {
+   "text": "It's something they can see, move, and focus on.",
+   "from": 362,
+   "to": 462
+  },
+  {
+   "text": "At Arab Shenmo, children learn one step at a time,",
+   "from": 470,
+   "to": 548
+  },
+  {
+   "text": "in a class that cheers them on.",
+   "from": 548,
+   "to": 600
+  },
+  {
+   "text": "Every child starts from a different point.",
+   "from": 623,
+   "to": 678
+  },
+  {
+   "text": "What matters is getting the journey right.",
+   "from": 678,
+   "to": 760
+  },
+  {
+   "text": "Want to see it for yourself?",
+   "from": 782,
+   "to": 823
+  },
+  {
+   "text": "Message us on WhatsApp and book a free trial class.",
+   "from": 823,
+   "to": 903
+  }
+ ],
+ "heads": {
+  "b1": [
+   34
+  ],
+  "b2": [
+   136,
+   154,
+   184,
+   212
+  ],
+  "b3": [
+   390,
+   412,
+   433
+  ],
+  "b4": [
+   512
+  ],
+  "b5": [
+   680
+  ],
+  "b6": [
+   858
+  ]
+ }
+}
