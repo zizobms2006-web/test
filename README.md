@@ -2,8 +2,6 @@
 
 Source files and the Claude Code brief for the official Arab Shenmo introduction video (landscape 16:9, about 3.5 minutes, female Libyan voiceover).
 
-**Private repository:** it contains photos of children. Do not make it public.
-
 ## How to run
 
 ```bash
