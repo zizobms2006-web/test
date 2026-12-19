@@ -1,0 +1,26 @@
+{
+  "name": "arab-shenmo-reel10-en",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts",
+    "render": "remotion render src/index.ts Reel10 build/reel10_video.mp4"
+  },
+  "dependencies": {
+    "@fontsource/baloo-bhaijaan-2": "^5.3.1",
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@remotion/three": "^4.0.550",
+    "@types/react": "^18.3.33",
+    "@types/three": "^0.187.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "three": "^0.170.0",
+    "typescript": "^7.1.2"
+  }
+}
