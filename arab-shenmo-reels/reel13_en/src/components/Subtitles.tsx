@@ -1,12 +1,12 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { FONT_SUB, TL } from "../theme";
+import { FONT_LATIN, TL } from "../theme";
 import { ramp } from "./anim";
 
-/** Arabic subtitles, global timeline. Centred about y = 1400, max two lines, inside x 80–940. */
+/** English subtitles, global timeline. Centred about y = 1400, max two lines, inside x 80–940. */
 export const Subtitles: React.FC = () => {
   const frame = useCurrentFrame();
-  const cue = TL.subs.find((s) => frame >= s.from && frame < s.to);
+  const cue = TL.subsEn.find((s) => frame >= s.from && frame < s.to);
   if (!cue) return null;
   const a = ramp(frame, cue.from, cue.from + 5) * (1 - ramp(frame, cue.to - 4, cue.to));
   return (
@@ -24,10 +24,10 @@ export const Subtitles: React.FC = () => {
     >
       <div
         style={{
-          direction: "rtl",
-          fontFamily: FONT_SUB,
+          direction: "ltr",
+          fontFamily: FONT_LATIN,
           fontWeight: 700,
-          fontSize: 48,
+          fontSize: 44,
           lineHeight: 1.45,
           color: "#FFFFFF",
           background: "rgba(53,44,77,0.9)",

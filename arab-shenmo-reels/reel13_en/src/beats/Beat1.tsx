@@ -100,9 +100,10 @@ export const Beat1: React.FC = () => {
         return o ? <AbsoluteFill key={i} style={{ background: "#fff", opacity: o }} /> : null;
       })}
       <Headline
+        size={88}
         words={[
-          { text: "التطوّر", color: C.orange, at: h[0], brush: C.yellow },
-          { text: "بالتدريب", color: C.teal, at: h[0] + 4 },
+          { text: "Progress", color: C.orange, at: h[0], brush: C.yellow, br: true },
+          { text: "comes with practice", color: C.teal, at: h[0] + 4 },
         ]}
       />
     </AbsoluteFill>

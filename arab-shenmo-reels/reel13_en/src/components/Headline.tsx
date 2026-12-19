@@ -13,7 +13,7 @@ export type HeadWord = {
   br?: boolean; // force a line break after this word
 };
 
-/** Arabic headline in the upper third. Words in reading order (right to left). */
+/** Headline in the upper third. Words in reading order. */
 export const Headline: React.FC<{ words: HeadWord[]; top?: number; size?: number; out?: number }> = ({
   words,
   top = 236,
@@ -34,7 +34,7 @@ export const Headline: React.FC<{ words: HeadWord[]; top?: number; size?: number
         top,
         left: 80,
         width: 860,
-        direction: "rtl",
+        direction: "ltr",
         textAlign: "center",
         opacity: 1 - exit,
         transform: `translateY(${-40 * exit}px)`,
@@ -67,9 +67,9 @@ export const Headline: React.FC<{ words: HeadWord[]; top?: number; size?: number
                     position: "relative",
                     zIndex: 1,
                     color: w.plain ? C.dark : w.color,
-                    WebkitTextStroke: w.plain ? "0px" : `${size * 0.11}px ${C.dark}`,
+                    WebkitTextStroke: w.plain ? "0px" : `${size * 0.075}px ${C.dark}`,
                     paintOrder: "stroke fill",
-                    textShadow: w.plain ? "none" : `0 ${size * 0.06}px 0 ${C.dark}`,
+                    textShadow: w.plain ? "none" : `0 ${size * 0.05}px 0 ${C.dark}`,
                   }}
                 >
                   {w.text}

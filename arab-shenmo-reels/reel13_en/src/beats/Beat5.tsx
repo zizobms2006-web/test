@@ -80,9 +80,9 @@ export const Beat5: React.FC = () => {
       <Headline
         size={98}
         words={[
-          { text: "المهم إن", color: C.sky, at: h[0] },
-          { text: "الرحلة", color: C.orange, at: h[0] + 4, brush: C.yellow, br: true },
-          { text: "تبقى صح", color: C.teal, at: h[0] + 8 },
+          { text: "Get the", color: C.sky, at: h[0] },
+          { text: "journey", color: C.orange, at: h[0] + 4, brush: C.yellow, br: true },
+          { text: "right", color: C.teal, at: h[0] + 8 },
         ]}
       />
     </AbsoluteFill>

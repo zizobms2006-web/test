@@ -15,9 +15,9 @@ export const Cover: React.FC = () => (
       </Freeze>
     </Card>
     <Star x={150} y={1330} size={150} at={-30} rot={-12} />
-    <Headline size={118} top={250} words={[
-      { text: "التطوّر", color: C.orange, at: -30, brush: C.yellow },
-      { text: "بالتدريب", color: C.teal, at: -30 },
+    <Headline size={96} top={250} words={[
+      { text: "Progress", color: C.orange, at: -30, brush: C.yellow, br: true },
+      { text: "comes with practice", color: C.teal, at: -30 },
     ]} />
   </AbsoluteFill>
 );

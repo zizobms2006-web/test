@@ -107,11 +107,11 @@ export const Beat3: React.FC = () => {
         <Headline
           size={94}
           words={[
-            { text: "يشوف", color: C.orange, at: h[0] },
+            { text: "See", color: C.orange, at: h[0] },
             { text: "+", color: C.dark, at: h[1], plain: true },
-            { text: "يحرّك", color: C.teal, at: h[1] },
+            { text: "Move", color: C.teal, at: h[1] },
             { text: "+", color: C.dark, at: h[2], plain: true },
-            { text: "يركّز", color: C.pink, at: h[2], brush: C.yellow },
+            { text: "Focus", color: C.pink, at: h[2], brush: C.yellow },
           ]}
         />
       ) : null}

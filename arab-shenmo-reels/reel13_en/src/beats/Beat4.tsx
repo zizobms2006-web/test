@@ -36,11 +36,11 @@ export const Beat4: React.FC = () => {
         <Heart x={120} y={1180} size={140} at={11} rot={-6} phase={3} />
       </Sequence>
       <Headline
-        size={112}
+        size={96}
         words={[
-          { text: "خطوة", color: C.orange, at: h[0] },
-          { text: "ورا", color: C.sky, at: h[0] + 4 },
-          { text: "خطوة", color: C.teal, at: h[0] + 8, brush: C.yellow },
+          { text: "One", color: C.orange, at: h[0] },
+          { text: "step", color: C.teal, at: h[0] + 4, brush: C.yellow },
+          { text: "at a time", color: C.sky, at: h[0] + 8 },
         ]}
       />
     </AbsoluteFill>

@@ -41,15 +41,15 @@ export const Beat2: React.FC = () => {
         <CircleArrow x={X + W - 130} y={Y + 130} size={190} at={2} />
       </Sequence>
       <Headline
-        size={92}
+        size={82}
         words={[
-          { text: "يحاول", color: C.orange, at: h[0] },
-          { text: "←", color: C.dark, at: h[1], plain: true },
-          { text: "يغلط", color: C.pink, at: h[1], br: true },
-          { text: "←", color: C.dark, at: h[2], plain: true },
-          { text: "يصحّح", color: C.teal, at: h[2] },
-          { text: "←", color: C.dark, at: h[3], plain: true },
-          { text: "يجرّب تاني", color: C.sky, at: h[3], brush: C.yellow },
+          { text: "Tries", color: C.orange, at: h[0] },
+          { text: "→", color: C.dark, at: h[1], plain: true },
+          { text: "Gets it wrong", color: C.pink, at: h[1], br: true },
+          { text: "→", color: C.dark, at: h[2], plain: true },
+          { text: "Fixes it", color: C.teal, at: h[2] },
+          { text: "→", color: C.dark, at: h[3], plain: true },
+          { text: "Tries again", color: C.sky, at: h[3], brush: C.yellow },
         ]}
       />
     </AbsoluteFill>

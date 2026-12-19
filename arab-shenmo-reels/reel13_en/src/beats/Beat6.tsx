@@ -27,12 +27,12 @@ export const Beat6: React.FC = () => {
       <Rings seed={6} count={10} appear={0} />
       <Img src={staticFile("img/logo_ar.png")} style={{ position: "absolute", left: 330, top: 200, width: 420, height: 393, transform: `scale(${logo}) translateY(${Math.sin(frame * 0.07) * 6}px)` }} />
       <Headline top={636} size={76} words={[
-        { text: "احجز", color: C.orange, at: h[0], brush: C.yellow },
-        { text: "حصة تجريبية", color: C.teal, at: h[0] + 4 },
-        { text: "مجانية", color: C.pink, at: h[0] + 8 },
+        { text: "Book a", color: C.orange, at: h[0] },
+        { text: "free", color: C.pink, at: h[0] + 4, brush: C.yellow },
+        { text: "trial class", color: C.teal, at: h[0] + 8 },
       ]} />
-      <div style={{ position: "absolute", top: 780, left: 80, width: 920 - 80, textAlign: "center", direction: "rtl", fontFamily: FONT_HEAD, fontWeight: 800, fontSize: 66, color: C.dark, transform: `scale(${line})` }}>
-        كلّمونا على واتساب
+      <div style={{ position: "absolute", top: 780, left: 80, width: 920 - 80, textAlign: "center", direction: "ltr", fontFamily: FONT_HEAD, fontWeight: 800, fontSize: 66, color: C.dark, transform: `scale(${line})` }}>
+        Message us on WhatsApp
       </div>
       <Pill n="+218915551207" y={900} at={18} />
       <Pill n="+201041634203" y={1030} at={24} />
