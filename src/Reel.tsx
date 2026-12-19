@@ -34,7 +34,7 @@ export const Reel: React.FC<{ config: ReelConfig }> = ({ config }) => (
       </Sequence>
     ))}
     {config.captions.map((c, i) => (
-      <WordLine key={`cap${i}`} t={c} variant="caption" />
+      <WordLine key={`cap${i}`} t={c} variant="caption" plate />
     ))}
     <Audio src={staticFile(config.mixSrc)} />
   </AbsoluteFill>

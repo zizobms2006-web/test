@@ -63,12 +63,13 @@ export const matteYukon: ReelConfig = {
       from: 4.75, // "يغيّر"
       to: 8.55,
       main: [
-        { shot: Y("IMG_5125", { zoomFrom: 1.0, zoomTo: 1.1 }), at: 4.75 },
-        { shot: Y("IMG_5126", { zoomFrom: 1.05, zoomTo: 1.15, anchorY: 0.35 }), at: 6.28 }, // "ويحمي"
+        { shot: Y4K("IMG_5125", { zoomFrom: 1.0, zoomTo: 1.08 }), at: 4.75 },
+        // anchored to the top and zoomed >= 1.1 so the bottom 9% (plate) stays out of frame
+        { shot: Y4K("IMG_5126", { zoomFrom: 1.12, zoomTo: 1.2, anchorY: 0 }), at: 6.28 }, // "ويحمي"
       ],
       cells: [
         { shot: Y("IMG_5107", { zoomFrom: 2.0, zoomTo: 2.2, anchorX: 0.42, anchorY: 0.56 }), at: 7.2 }, // "الحصى"
-        { shot: { src: "media/yukon/wheel.mp4", kind: "video", nativeW: 1080, nativeH: 1920, srcFps: 30, rate: 1, startSec: 3 }, at: 7.4 },
+        { shot: Y("IMG_5106", { zoomFrom: 1.3, zoomTo: 1.4, anchorX: 0.5, anchorY: 0.4 }), at: 7.4 },
         { shot: Y("IMG_5105", { zoomFrom: 1.0, zoomTo: 1.08 }), at: 7.6 }, // "والخدوش"
       ],
       title: { text: "حماية من الحصى والخدوش", at: 6.28, until: 8.45, y: 330, size: 84 },
@@ -99,14 +100,15 @@ export const matteYukon: ReelConfig = {
       type: "splitStack",
       from: 16.95, // "ومعها"
       to: 20.45,
+      // one band per service: body film, wheels, headlights/body sides
       bands: [
-        { shot: Y("IMG_5106", { zoomFrom: 1.0, zoomTo: 1.06 }), at: 16.95 },
-        { shot: { src: "media/yukon/IMG_5060.mp4", kind: "video", nativeW: 1080, nativeH: 1920, srcFps: 30, rate: 1, startSec: 6 }, at: 17.44 }, // "سبع"
-        { shot: Y("IMG_5109", { startSec: 0.55, anchorY: 0.6 }), at: 18.88 }, // "وضمان"
+        { shot: { src: "media/yukon/IMG_5060.mp4", kind: "video", nativeW: 1080, nativeH: 1920, srcFps: 30, rate: 1, startSec: 6 }, at: 16.95 },
+        { shot: { src: "media/yukon/wheel.mp4", kind: "video", nativeW: 1080, nativeH: 1920, srcFps: 30, rate: 1, startSec: 0.5 }, at: 17.44 }, // "سبع"
+        { shot: { src: "media/yukon/IMG_5101.mp4", kind: "video", nativeW: 2816, nativeH: 1584, srcFps: 60, rate: 0.5, startSec: 0, zoomFrom: 1.0, zoomTo: 1.06 }, at: 18.2 },
       ],
       titles: [
-        { text: "7 خدمات مجانية", at: 17.44, until: 20.35, highlight: "مجانية", y: 640, size: 92 },
-        { text: "ضمان 7 سنين", at: 19.44, until: 20.35, y: 1280, size: 92 },
+        { text: "7 خدمات مجانية", at: 17.44, until: 20.35, highlight: "مجانية", y: 640, size: 88 },
+        { text: "ضمان 7 سنين", at: 19.44, until: 20.35, y: 1280, size: 88 },
       ],
     },
     {

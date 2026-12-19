@@ -6,7 +6,7 @@ import { COLORS, FONT_TITLE, FONT_CAPTION, FPS, SAFE, W } from "../brand/brand";
 const EASE = Easing.bezier(0.22, 1, 0.36, 1);
 
 /** Word-by-word RTL line(s). `frame` is absolute (composition) frame. Lines split on "\n", max 5 words each. */
-export const WordLine: React.FC<{ t: TimedText; variant: "title" | "caption"; frameOffset?: number }> = ({ t, variant, frameOffset = 0 }) => {
+export const WordLine: React.FC<{ t: TimedText; variant: "title" | "caption"; frameOffset?: number; plate?: boolean }> = ({ t, variant, frameOffset = 0, plate = false }) => {
   const frame = useCurrentFrame() + frameOffset;
   const start = t.at * FPS;
   const end = t.until * FPS;
@@ -38,7 +38,19 @@ export const WordLine: React.FC<{ t: TimedText; variant: "title" | "caption"; fr
       }}
     >
       {lines.map((words, li) => (
-        <div key={li}>
+        <div
+          key={li}
+          style={
+            plate
+              ? {
+                  display: "inline-block",
+                  padding: `${size * 0.08}px ${size * 0.45}px`,
+                  borderRadius: size * 0.3,
+                  background: `rgba(10,15,29,${0.82 * interpolate(frame, [start, start + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})`,
+                }
+              : undefined
+          }
+        >
           {words.map((w, wi) => {
             const k = idx++;
             const p = interpolate(frame, [start + k * 3, start + k * 3 + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });

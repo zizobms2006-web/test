@@ -72,26 +72,33 @@ export const HexReveal: React.FC<{ s: P<"hexReveal"> }> = ({ s }) => {
 };
 
 export const HexCluster: React.FC<{ s: P<"hexCluster"> }> = ({ s }) => {
+  const frame = useCurrentFrame();
   const end = s.to;
-  const R = 470;
-  const mainCy = 900;
-  const cellR = 168;
-  const cellY = 1450;
-  const cellX = [W / 2 + 2 * cellR * 0.87, W / 2, W / 2 - 2 * cellR * 0.87];
+  // full-bleed hero footage; detail shots arrive as a tight honeycomb (touching cells, like the ceiling lights)
+  const r = 200;
+  const g = 1.05;
+  const baseY = 1240;
+  const pos: [number, number][] = [
+    [W / 2 + 1.5 * r * g, baseY],
+    [W / 2, baseY + 0.866 * r * g],
+    [W / 2 - 1.5 * r * g, baseY],
+  ];
+  const firstCell = s.cells.length ? f(s.cells[0].at - s.from) : 1e9;
+  const dim = interpolate(frame, [firstCell, firstCell + 12], [0, 0.45], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill>
-      <NavyBg drift={0.4} />
+    <AbsoluteFill style={{ background: "#000" }}>
       {s.main.map((c, i) => {
         const until = c.until ?? s.main[i + 1]?.at ?? end;
         return (
           <Sequence key={i} from={f(c.at - s.from)} durationInFrames={f(until - c.at)} layout="none">
-            <HexCell shot={c.shot} cx={W / 2} cy={mainCy} r={R} durFrames={f(until - c.at)} popFrames={i === 0 ? 16 : 1} />
+            <ShotView shot={c.shot} w={W} h={H} durFrames={f(until - c.at)} />
           </Sequence>
         );
       })}
+      <AbsoluteFill style={{ background: COLORS.navy, opacity: dim }} />
       {s.cells.map((c, i) => (
         <Sequence key={`c${i}`} from={f(c.at - s.from)} durationInFrames={f((c.until ?? end) - c.at)} layout="none">
-          <HexCell shot={c.shot} cx={cellX[i % 3]} cy={cellY + (i === 1 ? 70 : 0)} r={cellR} durFrames={f((c.until ?? end) - c.at)} />
+          <HexCell shot={c.shot} cx={pos[i % 3][0]} cy={pos[i % 3][1]} r={r} durFrames={f((c.until ?? end) - c.at)} />
         </Sequence>
       ))}
       {s.title ? <WordLine t={s.title} variant="title" frameOffset={f(s.from)} /> : null}
@@ -114,7 +121,7 @@ export const SplitStack: React.FC<{ s: P<"splitStack"> }> = ({ s }) => {
         );
       })}
       {s.titles.map((t, i) => (
-        <WordLine key={i} t={t} variant="title" frameOffset={f(s.from)} />
+        <WordLine key={i} t={t} variant="title" frameOffset={f(s.from)} plate />
       ))}
     </AbsoluteFill>
   );
