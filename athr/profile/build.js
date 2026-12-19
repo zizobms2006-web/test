@@ -73,6 +73,61 @@ function trail({ w, h, pts, n = 9, size = 1, rings = 4, opacity = 1, dotted = tr
     ${marks}${ripples}<circle cx="${ex}" cy="${ey}" r="${2.6 * size}" fill="#ECD38F" opacity="${opacity}"/></svg>`;
 }
 
+
+// cover artwork: real footprints walking in from the corner and landing as a glowing mark
+function footsteps() {
+  const W = 1123, H = 794;                       // page in CSS px (96 dpi)
+  const P = [[30, 800], [250, 720], [330, 470], [600, 330]];
+  const bez = t => { const u = 1 - t; return [0, 1].map(k => u ** 3 * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t ** 3 * P[3][k]); };
+  const SOLE = 'M0 -38 C14 -40 20 -24 17 -8 C15 6 10 14 11 26 C12 38 6 46 -2 46 C-10 46 -14 38 -12 28 C-10 16 -16 4 -16 -12 C-16 -28 -12 -37 0 -38 Z';
+  const TOES = [[-8, -50, 6.2, 8], [2, -53, 4.3, 5], [9, -50, 3.6, 4.3], [14.5, -45, 3, 3.6], [18.5, -38, 2.5, 3]];
+  const foot = (mirror, style) => `<g transform="scale(${mirror ? -1 : 1} 1)" ${style}>
+      <path d="${SOLE}"/>${TOES.map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`).join('')}</g>`;
+  const N = 9;
+  let steps = '', dust = '';
+  for (let i = 0; i < N; i++) {
+    const t = 0.06 + (i / (N - 1)) * 0.9;
+    const [x, y] = bez(t), [x2, y2] = bez(Math.min(1, t + .01));
+    const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI + 90;
+    const k = i / (N - 1);                       // 0 = oldest, 1 = newest
+    const side = i % 2 ? 1 : -1;
+    const sc = 0.5 + 0.42 * k;
+    const ox = Math.cos((ang) * Math.PI / 180) * 22 * side, oy = Math.sin((ang) * Math.PI / 180) * 22 * side;
+    // old steps: faint outlines like prints in sand; new steps: solid gold
+    const fillOp = Math.max(0, (k - .25) / .75) ** 1.2;
+    const style = `fill="url(#fpGold)" fill-opacity="${fillOp.toFixed(2)}" stroke="#ECD38F" stroke-width="${(1.3 / sc).toFixed(2)}" stroke-opacity="${(.35 + .5 * (1 - fillOp)).toFixed(2)}" stroke-dasharray="${k < .35 ? '2 3' : 'none'}"`;
+    const op = (.35 + .65 * k).toFixed(2);
+    steps += `<g transform="translate(${(x + ox).toFixed(1)} ${(y + oy).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sc.toFixed(2)})" opacity="${op}">
+      ${i === N - 1 ? `<g filter="url(#fpGlow)">${foot(side > 0, 'fill="#ECD38F" opacity=".7"')}</g>` : ''}
+      ${foot(side > 0, style)}</g>`;
+  }
+  // gold dust drifting off the trail
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 70; i++) {
+    const t = rnd(); const [x, y] = bez(t);
+    const r = 40 + 90 * rnd();
+    const a = rnd() * Math.PI * 2;
+    dust += `<circle cx="${(x + Math.cos(a) * r * (0.3 + t)).toFixed(1)}" cy="${(y + Math.sin(a) * r * (0.3 + t)).toFixed(1)}" r="${(0.6 + 1.6 * rnd() * t).toFixed(2)}" fill="#ECD38F" opacity="${(0.15 + 0.6 * rnd() * t).toFixed(2)}"/>`;
+  }
+  // the landing mark: ripples around the last step
+  const [ex, ey] = bez(.96);
+  let rings = '';
+  for (let r = 1; r <= 6; r++)
+    rings += `<ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="${(34 * r).toFixed(1)}" ry="${(15 * r).toFixed(1)}" transform="rotate(-18 ${ex.toFixed(1)} ${ey.toFixed(1)})" fill="none" stroke="#C99B45" stroke-width="${r === 1 ? 1.4 : .8}" opacity="${(0.75 - r * .11).toFixed(2)}"/>`;
+  const path = `M${P[0]} C${P[1]} ${P[2]} ${P[3]}`;
+  return `<svg class="fp" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <defs>
+      <linearGradient id="fpGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ECD38F"/><stop offset=".55" stop-color="#C99B45"/><stop offset="1" stop-color="#9C7430"/></linearGradient>
+      <radialGradient id="fpHalo"><stop offset="0" stop-color="#C99B45" stop-opacity=".28"/><stop offset="1" stop-color="#C99B45" stop-opacity="0"/></radialGradient>
+      <filter id="fpGlow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="260" ry="170" fill="url(#fpHalo)"/>
+    ${rings}
+    <path d="${path}" fill="none" stroke="#C99B45" stroke-width=".8" stroke-dasharray="1 7" stroke-linecap="round" opacity=".45"/>
+    ${dust}${steps}
+  </svg>`;
+}
+
 // grain as an SVG noise tile
 const GRAIN = `url("${dataUri('grain-dark.png')}")`;
 const GRAIN_LIGHT = `url("${dataUri('grain-light.png')}")`;
@@ -102,7 +157,7 @@ const P = [];
 
 // 1 · cover
 P.push(page('navy cover', 1, `
-  <div class="cv-trail">${trail({ w: 900, h: 600, pts: [[30, 580], [300, 560], [330, 250], [700, 170]], n: 12, size: 2.1, rings: 6, opacity: .9 })}</div>
+  <div class="cv-trail">${footsteps()}</div>
   <div class="cv-frame"></div>
   <div class="cv-top">
     ${en('Company Profile 2026', 'kicker')}
@@ -120,7 +175,6 @@ P.push(page('navy cover', 1, `
   </div>
   <div class="cv-bottom">
     ${en('Marketing · Creative · Advertising · Technology', 'kicker dim')}
-    <span class="cv-year">${en('2026')}</span>
   </div>`));
 
 // 2 · about
@@ -338,7 +392,8 @@ body{font-family:var(--ar);direction:rtl}
 /* ---------- cover */
 .cover{padding:0}
 .cv-frame{position:absolute;inset:10mm;border:.3mm solid var(--line-d)}
-.cv-trail{position:absolute;left:4mm;bottom:6mm;width:58%;height:82%;opacity:.9}
+.cv-trail{position:absolute;inset:0;z-index:0}
+.cv-trail .fp{position:absolute;inset:0;width:100%;height:100%}
 .cv-trail svg,.ab-trail svg,.bk-trail svg{width:100%;height:100%}
 .cv-top{position:absolute;top:18mm;right:22mm;left:22mm;display:flex;justify-content:space-between}
 .cv-top .en{display:inline}
