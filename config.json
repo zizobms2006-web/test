@@ -1,0 +1,13 @@
+{
+  "format": { "width": 1920, "height": 1080, "fps": 30 },
+  "voice": {
+    "provider": "elevenlabs",
+    "gender": "female",
+    "accent_preference": ["libyan", "maghrebi", "arabic"],
+    "elevenlabs_voice_id": "",
+    "model": "eleven_v3"
+  },
+  "slogan": "عرب شينمو – ريادة الفكر وأصالة القيم",
+  "palette": { "gold": "#C9A24A", "red": "#B3121F", "black": "#0B0B0D", "white": "#FFFFFF" },
+  "contact": { "phone": "", "whatsapp": "", "email": "", "facebook": "", "instagram": "", "website": "" }
+}
