@@ -5,7 +5,7 @@ Source files and the Claude Code brief for the official Arab Shenmo introduction
 ## How to run
 
 ```bash
-git clone https://github.com/zizobms2006-web/arab-shenmo-video.git
+git clone -b arab-shenmo-video https://github.com/zizobms2006-web/test.git arab-shenmo-video
 cd arab-shenmo-video
 export ELEVENLABS_API_KEY=your_key_here
 claude "Read PROMPT.md and build the video exactly as described, starting from section 1. Stop at every STOP checkpoint for my approval."
