@@ -11,6 +11,7 @@ const handle = delayRender('fonts');
 Promise.all([
   document.fonts.load('800 100px "Baloo Bhaijaan 2"', 'تحدّي تركيز'),
   document.fonts.load('800 100px "Baloo Bhaijaan 2"', '←'),
+  document.fonts.load('800 100px "Baloo Bhaijaan 2"', 'Focus Challenge → Step'),
   document.fonts.load('700 40px "Cairo"', 'كلّمونا على واتساب'),
   document.fonts.load('700 40px "Montserrat"', '+218 arabshenmo.com'),
 ])

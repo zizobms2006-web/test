@@ -27,8 +27,8 @@ export const Brush: React.FC<{color: string; progress: number; seed?: number}> =
     >
       <defs>
         <clipPath id={`bc${seed}`}>
-          {/* RTL: the stroke paints from right to left */}
-          <rect x={w - w * progress} y={-10} width={w * progress + 1} height={60} />
+          {/* LTR: the stroke paints from left to right */}
+          <rect x={-1} y={-10} width={w * progress + 1} height={60} />
         </clipPath>
       </defs>
       <g clipPath={`url(#bc${seed})`} transform="rotate(-2 50 20)">
@@ -61,7 +61,7 @@ export const Headline: React.FC<{words: HWord[]; size?: number; top?: number; sl
   const {fps} = useVideoConfig();
   return (
     <div
-      dir="rtl"
+      dir="ltr"
       style={{
         position: 'absolute',
         top,
@@ -86,7 +86,7 @@ export const Headline: React.FC<{words: HWord[]; size?: number; top?: number; sl
           <span key={i} style={{position: 'relative', display: 'inline-flex', alignItems: 'center', transform: `scale(${scale}) rotate(${wig}deg)`, opacity: Math.min(1, s * 3)}}>
             {w.brush ? <Brush color={w.brush} progress={brushP} seed={i + 1} /> : null}
             <span style={{position: 'relative', zIndex: 2}}>
-              {w.arrow ? <Outlined text="←" color={C.dark} size={size * 0.7} stroke={0} /> : <Outlined text={w.t} color={w.color} size={size} stroke={size * 0.11} />}
+              {w.arrow ? <Outlined text="→" color={C.dark} size={size * 0.7} stroke={0} /> : <Outlined text={w.t} color={w.color} size={size} stroke={size * 0.11} />}
             </span>
           </span>
         );
@@ -104,11 +104,11 @@ export const Subtitle: React.FC<{text: string; from: number; to: number; top?: n
   return (
     <div style={{position: 'absolute', left: 90, right: 90, top, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${y}px)`}}>
       <div
-        dir="rtl"
+        dir="ltr"
         style={{
-          fontFamily: AR_BODY,
+          fontFamily: LATIN,
           fontWeight: 700,
-          fontSize: 42,
+          fontSize: 40,
           lineHeight: 1.5,
           color: 'white',
           background: 'rgba(53,44,77,0.86)',

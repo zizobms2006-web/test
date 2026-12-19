@@ -58,9 +58,9 @@ const b1Zoom = (frame: number) => {
 const Beat1: React.FC = () => (
   <>
     <PortraitCard src="tc_a.mp4" dur={b1.dur} w={900} y0={250} zoom={b1Zoom} origin="35% 75%" minScale={0.94} tilt={-1.5} />
-    <Headline slam top={250} size={132} words={[
-      {t: 'تحدّي', color: C.orange, at: wordAt(b1, 'Ready')},
-      {t: 'تركيز', color: C.yellow, brush: C.teal, at: wordAt(b1, 'Ready') + 0.07},
+    <Headline slam top={250} size={102} words={[
+      {t: 'Focus', color: C.yellow, brush: C.teal, at: wordAt(b1, 'Ready')},
+      {t: 'challenge', color: C.orange, at: wordAt(b1, 'Ready') + 0.07},
     ]} />
     <Sticker kind="star" x={960} y={440} size={100} at={wordAt(b1, 'timer')} />
   </>
@@ -71,9 +71,9 @@ const Beat2: React.FC = () => (
   <>
     <CardClip src="bf_a.mp4" dur={b2.dur} punch={{at: wordAt(b2, 'rushing'), scale: 1.2, origin: '52% 45%'}} />
     <Headline top={250} size={128} words={[
-      {t: 'مش', color: C.pink, at: wordAt(b2, 'rushing')},
-      {t: 'سباق', color: C.orange, brush: C.yellow, at: wordAt(b2, 'rushing') + 0.07},
-      {t: 'ضغط', color: C.sky, at: wordAt(b2, 'rushing') + 0.14},
+      {t: 'Not', color: C.pink, at: wordAt(b2, 'rushing')},
+      {t: 'a', color: C.sky, at: wordAt(b2, 'rushing') + 0.07},
+      {t: 'race', color: C.orange, brush: C.yellow, at: wordAt(b2, 'rushing') + 0.14},
     ]} />
   </>
 );
@@ -113,12 +113,12 @@ const Beat3: React.FC = () => {
       <Sequence from={f(tAns)}>
         <CardClip src="cb_a.mp4" dur={b3.dur - tAns} tilt={1.5} />
       </Sequence>
-      <Headline top={260} size={80} words={[
-        {t: 'السؤال', color: C.orange, brush: C.yellow, at: wordAt(b3, 'question')},
-        {t: '←', color: C.dark, arrow: true, at: wordAt(b3, 'focusing')},
-        {t: 'الخطوة', color: C.teal, brush: C.yellow, at: wordAt(b3, 'step')},
-        {t: '←', color: C.dark, arrow: true, at: wordAt(b3, 'answering') - 0.08},
-        {t: 'الإجابة', color: C.pink, brush: C.yellow, at: wordAt(b3, 'answering')},
+      <Headline top={270} size={70} words={[
+        {t: 'Question', color: C.orange, brush: C.yellow, at: wordAt(b3, 'question')},
+        {t: '→', color: C.dark, arrow: true, at: wordAt(b3, 'focusing')},
+        {t: 'Step', color: C.teal, brush: C.yellow, at: wordAt(b3, 'step')},
+        {t: '→', color: C.dark, arrow: true, at: wordAt(b3, 'answering') - 0.08},
+        {t: 'Answer', color: C.pink, brush: C.yellow, at: wordAt(b3, 'answering')},
       ]} />
     </>
   );
@@ -128,10 +128,10 @@ const Beat3: React.FC = () => {
 const Beat4: React.FC = () => (
   <>
     <CardClip src="bt_a.mp4" dur={b4.dur} top={470} w={900} punch={{at: wordAt(b4, 'and'), scale: 1.18, origin: '42% 50%'}} />
-    <Headline top={250} size={122} words={[
-      {t: 'كل', color: C.sky, at: wordAt(b4, 'Every')},
-      {t: 'طفل', color: C.orange, at: wordAt(b4, 'Every') + 0.07},
-      {t: 'وسرعته', color: C.teal, brush: C.yellow, at: wordAt(b4, 'own')},
+    <Headline top={250} size={106} words={[
+      {t: 'Their', color: C.sky, at: wordAt(b4, 'their')},
+      {t: 'own', color: C.orange, at: wordAt(b4, 'own')},
+      {t: 'pace', color: C.teal, brush: C.yellow, at: wordAt(b4, 'own') + 0.1},
     ]} />
     <BeadBars top={1172} at={wordAt(b4, 'starts')} />
   </>
@@ -164,8 +164,9 @@ const Beat5: React.FC = () => {
         <CardClip src="cb_b.mp4" dur={end - c4} />
       </Sequence>
       <Headline top={250} size={130} words={[
-        {t: 'خطوة', color: C.teal, at: wordAt(b5, 'steps')},
-        {t: 'بخطوة', color: C.orange, brush: C.yellow, at: wordAt(b5, 'steps') + 0.1},
+        {t: 'Step', color: C.teal, at: wordAt(b5, 'steps')},
+        {t: 'by', color: C.pink, at: wordAt(b5, 'steps') + 0.07},
+        {t: 'step', color: C.orange, brush: C.yellow, at: wordAt(b5, 'steps') + 0.14},
       ]} />
     </>
   );
@@ -184,10 +185,10 @@ const Beat6: React.FC = () => {
       <CheckMark x={880} y={760} size={230} at={at} />
       <Sticker kind="star" x={110} y={480} size={96} at={at + 0.15} />
       <Sticker kind="heart" x={930} y={1240} size={90} at={at + 0.3} />
-      <Headline top={250} size={118} words={[
-        {t: 'الفهم', color: C.teal, brush: C.yellow, at: wordAt(b6, 'understanding')},
-        {t: 'قبل', color: C.pink, at: wordAt(b6, 'understanding') + 0.08},
-        {t: 'السرعة', color: C.orange, at: wordAt(b6, 'understanding') + 0.16},
+      <Headline top={230} size={96} words={[
+        {t: 'Understanding', color: C.teal, brush: C.yellow, at: wordAt(b6, 'understanding')},
+        {t: 'before', color: C.pink, at: wordAt(b6, 'understanding') + 0.08},
+        {t: 'speed', color: C.orange, at: wordAt(b6, 'understanding') + 0.16},
       ]} />
     </>
   );
@@ -196,7 +197,22 @@ const Beat6: React.FC = () => {
 /* ---------- Beat 7 ---------- */
 const Beat7: React.FC = () => <EndCard headlineAt={wordAt(b7, 'free')} whatsAt={wordAt(b7, 'WhatsApp')} />;
 
-export const B5_SUB = ['ومع التدريب المستمر، وخطوات واضحة،', 'وأدوات زي الأباكس، الطفل بيتعامل مع الأرقام بثقة أكبر'];
+export const B5_SUB = ['With steady practice, clear steps,', 'and tools like the abacus, kids can grow more confident with numbers.'];
+// burned-in subtitles = the English voiceover, word for word
+const SUB_EN: Record<number, string> = {
+  1: 'Ready? Start the timer!',
+  2: "But this challenge isn't about rushing your child.",
+  3: "It's about reading the question, focusing on each step, and answering calmly.",
+  4: "Every child starts at their own pace, and that's okay.",
+  6: "At Arab Shenmo, we don't start with speed. We start with understanding and focus.",
+};
+
+// long lines are split in two cues so each burned-in subtitle stays at 2 lines or less
+const SPLIT: Record<number, {at: string; nth?: number; parts: [string, string]}> = {
+  3: {at: 'focusing', parts: ["It's about reading the question,", 'focusing on each step, and answering calmly.']},
+  5: {at: 'tools', parts: [B5_SUB[0], B5_SUB[1]]},
+  6: {at: 'We', nth: 1, parts: ["At Arab Shenmo, we don't start with speed.", 'We start with understanding and focus.']},
+};
 
 const BEAT_COMPONENTS = [Beat1, Beat2, Beat3, Beat4, Beat5, Beat6, Beat7];
 
@@ -207,13 +223,13 @@ export const Reel: React.FC = () => (
       return (
         <Sequence key={b.id} from={f(b.start)} durationInFrames={f(b.start + b.dur) - f(b.start)} name={`Beat ${b.id}`}>
           <Comp />
-          {b.id === 5 ? (
+          {SPLIT[b.id] ? (
             <>
-              <Subtitle text={B5_SUB[0]} from={b.voOff} to={wordAt(b, 'tools')} />
-              <Subtitle text={B5_SUB[1]} from={wordAt(b, 'tools')} to={Math.min(b.dur, voEnd(b) + 0.35)} />
+              <Subtitle text={SPLIT[b.id].parts[0]} from={b.voOff} to={wordAt(b, SPLIT[b.id].at, SPLIT[b.id].nth)} />
+              <Subtitle text={SPLIT[b.id].parts[1]} from={wordAt(b, SPLIT[b.id].at, SPLIT[b.id].nth)} to={Math.min(b.dur, voEnd(b) + 0.35)} />
             </>
           ) : b.id !== 7 ? (
-            <Subtitle text={b.sub} from={b.voOff} to={Math.min(b.dur, voEnd(b) + 0.35)} top={b.id === 1 ? 1440 : 1370} />
+            <Subtitle text={SUB_EN[b.id]} from={b.voOff} to={Math.min(b.dur, voEnd(b) + 0.35)} top={b.id === 1 ? 1440 : 1370} />
           ) : null}
         </Sequence>
       );
@@ -221,13 +237,13 @@ export const Reel: React.FC = () => (
   </AbsoluteFill>
 );
 
-/* ---------- Cover: strongest real frame + «تحدّي التايمر» ---------- */
+/* ---------- Cover: strongest real frame + "Timer challenge" ---------- */
 export const Cover: React.FC = () => (
   <AbsoluteFill style={{background: C.cream}}>
     <PortraitCard src="tc_a.mp4" startFrom={12} dur={1} w={900} y0={250} zoom={() => 1.1} origin="35% 75%" minScale={1} tilt={-1.5} />
-    <Headline top={250} size={140} words={[
-      {t: 'تحدّي', color: C.orange, at: -1},
-      {t: 'التايمر', color: C.yellow, brush: C.teal, at: -1},
+    <Headline top={250} size={106} words={[
+      {t: 'Timer', color: C.yellow, brush: C.teal, at: -1},
+      {t: 'challenge', color: C.orange, at: -1},
     ]} />
     <Sticker kind="star" x={960} y={440} size={110} at={-1} />
   </AbsoluteFill>

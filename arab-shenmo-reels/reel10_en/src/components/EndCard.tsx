@@ -1,7 +1,7 @@
 import React from 'react';
 import {Img, staticFile, interpolate, useCurrentFrame} from 'remotion';
 import {C, f} from '../timeline';
-import {CreamBg, Headline, usePop, WhatsAppIcon, AR_BODY, LATIN, Sticker} from './ui';
+import {CreamBg, Headline, usePop, WhatsAppIcon, LATIN, Sticker} from './ui';
 
 const Pill: React.FC<{num: string; at: number}> = ({num, at}) => {
   const s = usePop(at, {damping: 10, stiffness: 190});
@@ -40,12 +40,12 @@ export const EndCard: React.FC<{headlineAt: number; whatsAt: number}> = ({headli
         <Img src={staticFile('logo.png')} style={{width: 400, height: 'auto', transform: `translateY(${float}px) scale(${logo})`}} />
       </div>
       <Headline top={740} size={96} words={[
-        {t: 'جرّب', color: C.orange, at: headlineAt},
-        {t: 'الحصة', color: C.teal, at: headlineAt + 0.08},
-        {t: 'المجانية', color: C.pink, brush: C.yellow, at: headlineAt + 0.16},
+        {t: 'Free', color: C.pink, brush: C.yellow, at: headlineAt},
+        {t: 'trial', color: C.orange, at: headlineAt + 0.08},
+        {t: 'class', color: C.teal, at: headlineAt + 0.16},
       ]} />
-      <div dir="rtl" style={{position: 'absolute', left: 80, right: 80, top: 910, textAlign: 'center', transform: `scale(${wa})`}}>
-        <span style={{fontFamily: AR_BODY, fontWeight: 700, fontSize: 66, color: C.dark}}>كلّمونا على واتساب</span>
+      <div dir="ltr" style={{position: 'absolute', left: 80, right: 80, top: 910, textAlign: 'center', transform: `scale(${wa})`}}>
+        <span style={{fontFamily: LATIN, fontWeight: 700, fontSize: 58, color: C.dark}}>Message us on WhatsApp</span>
       </div>
       <div style={{position: 'absolute', left: 80, right: 80, top: 1040, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
         <Pill num="+218915551207" at={whatsAt + 0.25} />
