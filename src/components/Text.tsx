@@ -3,10 +3,20 @@ import { interpolate, Easing, useCurrentFrame } from "remotion";
 import type { TimedText } from "../types";
 import { COLORS, FONT_TITLE, FONT_CAPTION, FPS, SAFE, W } from "../brand/brand";
 
+const extrudeShadow = (depth: number) => {
+  const out: string[] = [];
+  for (let k = 1; k <= depth; k++) {
+    const m = k / depth;
+    out.push(`${k * 0.6}px ${k}px 0 rgb(${Math.round(0 + 4 * m)},${Math.round(120 - 90 * m)},${Math.round(175 - 115 * m)})`);
+  }
+  out.push(`0 ${depth + 10}px 30px rgba(0,0,0,0.65)`);
+  return out.join(", ");
+};
+
 const EASE = Easing.bezier(0.22, 1, 0.36, 1);
 
 /** Word-by-word RTL line(s). `frame` is absolute (composition) frame. Lines split on "\n", max 5 words each. */
-export const WordLine: React.FC<{ t: TimedText; variant: "title" | "caption"; frameOffset?: number; plate?: boolean }> = ({ t, variant, frameOffset = 0, plate = false }) => {
+export const WordLine: React.FC<{ t: TimedText; variant: "title" | "caption"; frameOffset?: number; plate?: boolean; extruded?: boolean }> = ({ t, variant, frameOffset = 0, plate = false, extruded = false }) => {
   const frame = useCurrentFrame() + frameOffset;
   const start = t.at * FPS;
   const end = t.until * FPS;
@@ -33,7 +43,7 @@ export const WordLine: React.FC<{ t: TimedText; variant: "title" | "caption"; fr
         lineHeight: 1.35,
         color: COLORS.text,
         opacity: out,
-        textShadow: isTitle ? "0 0 34px rgba(0,0,0,0.75), 0 4px 14px rgba(0,0,0,0.6)" : "0 0 20px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.7)",
+        textShadow: extruded ? extrudeShadow(10) : isTitle ? "0 0 34px rgba(0,0,0,0.75), 0 4px 14px rgba(0,0,0,0.6)" : "0 0 20px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.7)",
         width: W - SAFE.side * 2,
       }}
     >

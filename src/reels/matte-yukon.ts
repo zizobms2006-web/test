@@ -36,6 +36,10 @@ export const matteYukon: ReelConfig = {
     [16.9, 20.45],
     [20.45, 24.7],
   ],
+  titles: [
+    { text: "هذي مو بوية", at: 1.68, until: 2.75, y: 1380, size: 104 },
+    { text: "فيلم حماية مطفي", at: 3.2, until: 4.65, highlight: "مطفي", y: 1380, size: 104 },
+  ],
   captions: [
     { text: "شايف هالهيبة؟", at: 0.16, until: 1.25, y: 1420 },
     { text: "يغيّر شكل سيارتك", at: 4.8, until: 6.15, y: 330 },
@@ -44,19 +48,23 @@ export const matteYukon: ReelConfig = {
     {
       type: "hexReveal",
       from: 0,
-      to: 2.8,
+      to: 2.12,
       before: Y("IMG_5108", { plateTrack: "IMG_5108", fadeFromBlack: 0.9, zoomFrom: 1.0, zoomTo: 1.06, anchorX: 0.6, anchorY: 0.45 }),
       after: Y4K("IMG_5123", { zoomFrom: 1.1, zoomTo: 1.0, plateTrack: "IMG_5123" }),
       revealAt: 1.36, // "ترى"
-      revealDur: 0.7,
-      title: { text: "هذي مو بوية", at: 1.68, until: 2.75, y: 1380, size: 104 },
+      revealDur: 0.6,
     },
     {
-      type: "heroFull",
-      from: 2.8, // "هذا"
+      // camera circles the car: front-left 3/4 -> rear-left 3/4 -> rear -> front 3/4 hero
+      type: "orbit",
+      from: 2.12, // "بوية"
       to: 4.75,
-      shot: Y("IMG_5109", { zoomFrom: 1.0, zoomTo: 1.08, anchorX: 0.55, anchorY: 0.45 }),
-      title: { text: "فيلم حماية مطفي", at: 3.2, until: 4.65, highlight: "مطفي", y: 1380, size: 104 },
+      shots: [
+        { shot: Y4K("IMG_5122", { startSec: 0.3, plateTrack: "IMG_5122" }), at: 2.12 },
+        { shot: Y4K("IMG_5121", { startSec: 0.2, plateTrack: "IMG_5121" }), at: 2.8 }, // "هذا"
+        { shot: Y4K("IMG_5119", { startSec: 0.4, plateTrack: "IMG_5119" }), at: 3.45 },
+        { shot: Y("IMG_5109", { zoomFrom: 1.0, zoomTo: 1.06, anchorX: 0.55, anchorY: 0.45 }), at: 4.0 }, // "مطفي"
+      ],
     },
     {
       type: "hexCluster",

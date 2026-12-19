@@ -34,6 +34,7 @@ export type TimedText = {
 export type Cue = { shot: Shot; at: number; until?: number };
 
 export type Scene =
+  | { type: "orbit"; from: number; to: number; shots: Cue[] } // camera-orbit montage around the car
   | { type: "heroFull"; from: number; to: number; shot: Shot; title?: TimedText }
   | { type: "hexReveal"; from: number; to: number; before: Shot; after: Shot; revealAt: number; revealDur: number; title?: TimedText }
   | { type: "hexCluster"; from: number; to: number; main: Cue[]; cells: Cue[]; title?: TimedText }
@@ -67,5 +68,6 @@ export type ReelConfig = {
   sfx: AudioCue[];
   speech: [number, number][]; // VO speech intervals for ducking (seconds, after tempo)
   captions: TimedText[];
+  titles?: TimedText[]; // reel-level titles that span scene cuts
   scenes: Scene[];
 };
