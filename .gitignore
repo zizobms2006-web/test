@@ -2,3 +2,8 @@
 node_modules/
 work/
 out/
+public/media/
+public/audio/*.wav
+!public/audio/*_mix.wav
+.agents/
+.claude/skills/remotion-*
