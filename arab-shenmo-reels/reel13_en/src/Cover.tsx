@@ -4,6 +4,7 @@ import { C } from "./theme";
 import { Headline } from "./components/Headline";
 import { Card } from "./components/Card";
 import { Star } from "./components/Stickers";
+import { TopLogo } from "./components/TopLogo";
 import "./fonts";
 
 /** Cover: a real frame from the reel (beat 2, girl writing beside her abacus) under the headline. */
@@ -19,5 +20,6 @@ export const Cover: React.FC = () => (
       { text: "Progress", color: C.orange, at: -30, brush: C.yellow, br: true },
       { text: "comes with practice", color: C.teal, at: -30 },
     ]} />
+    <TopLogo />
   </AbsoluteFill>
 );

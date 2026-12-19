@@ -9,6 +9,7 @@ import { Beat4 } from "./beats/Beat4";
 import { Beat5 } from "./beats/Beat5";
 import { Beat6 } from "./beats/Beat6";
 import { Subtitles } from "./components/Subtitles";
+import { TopLogo } from "./components/TopLogo";
 import { Cover } from "./Cover";
 
 const BEATS = [
@@ -22,6 +23,7 @@ export const Reel: React.FC = () => (
         <B />
       </Sequence>
     ))}
+    <TopLogo hideFrom={TL.beats.b6.from} />
     <Subtitles />
   </AbsoluteFill>
 );

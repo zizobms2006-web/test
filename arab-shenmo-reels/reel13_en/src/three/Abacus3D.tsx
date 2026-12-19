@@ -7,7 +7,7 @@ import { FPS } from "../theme";
 /** Screen px → world units (orthographic camera, 1 unit = 1 px, origin at frame centre). */
 const W = (x: number, y: number) => [x - 540, 960 - y] as const;
 
-export const ABACUS = { x: 540, y: 330, rods: 5, gap: 140, w: 820, h: 230 };
+export const ABACUS = { x: 540, y: 362, rods: 5, gap: 140, w: 820, h: 230 };
 const TILT = -0.6;
 
 /** Landing slot (screen px) for flying bead i: top part of rod i+1, resting just under the bar. */
