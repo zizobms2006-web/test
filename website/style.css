@@ -941,3 +941,145 @@ a.m-logo:hover{box-shadow:0 12px 26px -10px rgba(39,149,150,.55)}
 }
 .contact-card>i.fa-whatsapp{color:#fff}
 @media (max-width:640px){ .ind-3d{display:none} }
+
+/* =====================================================================
+   ART DIRECTION v2 — "Lagoon & Pearl"
+   One calm idea: a warm pearl surface lit by slow teal/apricot aurora light,
+   with frosted-glass cards that float above it. Teal stays the brand voice,
+   apricot is the only warm note, and nothing is fully saturated.
+   ===================================================================== */
+:root{
+  --bg-void:#F6F4EF;          /* pearl */
+  --bg-panel:#EFF3F0;
+  --bg-panel-2:#E4EFEC;
+  --bg-panel-3:#D6E8E4;
+  --ink:#15302F;              /* deep lagoon */
+  --ink-dim:#4C6362;
+  --ink-faint:#8A9C9A;
+  --line:rgba(21,48,47,.08);
+  --line-strong:rgba(21,48,47,.15);
+  --brand:#2A8E8C;
+  --brand-light:#6CC2BC;
+  --brand-dark:#14555A;
+  --brand-mist:#CFE7E3;
+  --brand-glow:rgba(42,142,140,.22);
+  --accent:#E3875F;           /* apricot (text-safe) */
+  --accent-soft:rgba(242,160,123,.18);
+  --apricot:#F2A07B;
+  --sand:#EBDFCC;
+  --glass:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.42));
+  --glass-strong:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.6));
+  --glass-border:rgba(255,255,255,.75);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(21,48,47,.04),0 24px 50px -30px rgba(20,85,90,.32),0 2px 6px -2px rgba(20,85,90,.08);
+  --glass-shadow-hi:inset 0 1px 0 #fff,0 36px 70px -34px rgba(20,85,90,.42),0 4px 12px -4px rgba(20,85,90,.12);
+}
+
+/* ---- aurora light behind everything ---- */
+body{background:var(--bg-void)}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(38vmax 30vmax at 82% 8%,rgba(108,194,188,.46),transparent 70%),
+    radial-gradient(34vmax 28vmax at 6% 42%,rgba(242,160,123,.30),transparent 70%),
+    radial-gradient(40vmax 30vmax at 70% 78%,rgba(159,214,208,.42),transparent 70%),
+    radial-gradient(30vmax 24vmax at 18% 96%,rgba(235,223,204,.7),transparent 70%);
+  animation:aurora 26s ease-in-out infinite alternate}
+@keyframes aurora{
+  50%{transform:translate3d(-3vmax,2vmax,0) rotate(4deg) scale(1.05)}
+  100%{transform:translate3d(2vmax,-2vmax,0) rotate(-3deg) scale(1.02)}}
+.cursor-glow{background:radial-gradient(circle,rgba(108,194,188,.16),transparent 60%)}
+.noise{opacity:.035;mix-blend-mode:multiply}
+.loader{background:var(--bg-void)}
+
+/* sections let the light through instead of painting flat white blocks */
+.clients,.results,.showcase,.projects,.page-hero,.band,.stats,.marquee-sec,.industries{background:transparent}
+.band{background:linear-gradient(180deg,transparent,rgba(255,255,255,.35) 15%,rgba(255,255,255,.35) 85%,transparent)}
+.page-hero{background:transparent}
+.ph-orb.a{background:rgba(108,194,188,.40)}
+.ph-orb.b{background:rgba(242,160,123,.28)}
+.hero-vignette{background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(246,244,239,.6))}
+
+/* ---- type & small details ---- */
+.accent{background:linear-gradient(120deg,var(--brand-light),var(--brand) 40%,var(--brand-dark) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--brand-dark);padding:6px 14px 6px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);backdrop-filter:blur(12px)}
+.kicker::before{width:7px;height:7px;border-radius:50%;background:var(--apricot)!important;box-shadow:0 0 0 4px var(--accent-soft)}
+.lead,.hero-sub{color:var(--ink-dim)}
+.odo-suf,.proj-count b,.result b{color:var(--accent)}
+.scroll-progress{background:linear-gradient(90deg,var(--brand-light),var(--apricot))}
+::selection{background:var(--brand-mist);color:var(--ink)}
+
+/* ---- buttons ---- */
+.btn-primary{background:linear-gradient(135deg,#7FCBC5,var(--brand) 50%,var(--brand-dark));
+  box-shadow:0 14px 30px -14px rgba(20,85,90,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost,.icon-btn,.lang-btn,.burger{background:var(--glass);border-color:var(--glass-border);backdrop-filter:blur(12px);box-shadow:var(--glass-shadow)}
+
+/* ---- the glass card system (floating, frosted) ---- */
+.svc,.tile,.ind,.why,.faq-item,.contact-card,.result,.stats-grid,.ce-card,.portrait-card,.flow-node,.founder-badge,
+.client-front,.m-logo,.proj-info,.step-n,.chip,.pd-meta>div,.lb-btn{
+  background:var(--glass)!important;
+  border:1px solid var(--glass-border)!important;
+  box-shadow:var(--glass-shadow)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.svc:hover,.tile:hover,.ind:hover,.why:hover,.contact-card:hover,.result:hover,.ce-card:hover,.client:hover .client-front{
+  box-shadow:var(--glass-shadow-hi)!important;border-color:#fff!important}
+.proj-info{padding:46px 30px 30px;border-radius:var(--radius-lg)}
+.client-back{background:linear-gradient(150deg,rgba(42,142,140,.88),rgba(20,85,90,.92))!important;backdrop-filter:blur(14px)}
+.chip.active,.chip[aria-pressed="true"]{background:linear-gradient(135deg,#7FCBC5,var(--brand))!important;color:#fff;border-color:transparent!important}
+.tile::after{background:linear-gradient(90deg,var(--brand-light),var(--apricot))}
+
+/* cards drift gently, each on its own beat (uses `translate`, so GSAP transforms stay intact) */
+@keyframes drift-card{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.svc,.tile,.ind,.why,.contact-card,.result,.ce-card{animation:drift-card 7s ease-in-out infinite}
+:is(.svc,.tile,.ind,.why,.contact-card,.result,.ce-card):nth-child(3n+1){animation-duration:7.5s;animation-delay:-1s}
+:is(.svc,.tile,.ind,.why,.contact-card,.result,.ce-card):nth-child(3n+2){animation-duration:8.5s;animation-delay:-3.5s}
+:is(.svc,.tile,.ind,.why,.contact-card,.result,.ce-card):nth-child(3n){animation-duration:6.8s;animation-delay:-5s}
+:is(.svc,.tile,.ind,.why,.contact-card,.result,.ce-card):hover{animation-play-state:paused}
+
+/* ---- icons: frosted crystal tiles instead of loud extruded blocks ---- */
+.svc-icon,.tile-icon,.ind-icon,.why>i,.contact-card>i,.ce-card>i,.portrait-card>i,
+.contact-card:first-child>i,.ce-card:nth-child(2)>i,.ind:nth-child(5n+3) .ind-icon{
+  color:var(--brand-dark)!important;
+  background:
+    radial-gradient(circle at 28% 20%,#fff,transparent 45%),
+    linear-gradient(150deg,rgba(255,255,255,.95),rgba(207,231,227,.75) 60%,rgba(159,214,208,.7))!important;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px rgba(42,142,140,.16),0 14px 26px -12px rgba(20,85,90,.45),0 0 0 6px rgba(255,255,255,.28)!important;
+  text-shadow:0 1px 0 #fff,0 6px 12px rgba(20,85,90,.25)!important}
+/* the warm note: apricot crystal on a few icons */
+.contact-card:first-child>i,.ce-card:nth-child(2)>i,.ind:nth-child(5n+3) .ind-icon,.why:nth-child(2)>i,.tile:nth-child(4n+3) .tile-icon{
+  color:#C9643B!important;
+  background:radial-gradient(circle at 28% 20%,#fff,transparent 45%),linear-gradient(150deg,rgba(255,255,255,.95),rgba(251,222,206,.85) 60%,rgba(242,160,123,.6))!important;
+  box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px rgba(227,135,95,.2),0 14px 26px -12px rgba(201,100,59,.45),0 0 0 6px rgba(255,255,255,.28)!important}
+.contact-card>i.fa-whatsapp{color:#1E9E5A!important}
+
+/* ---- header: brand colour, but as tinted glass ---- */
+.nav.scrolled{background:linear-gradient(120deg,rgba(20,85,90,.80),rgba(42,142,140,.72) 60%,rgba(108,194,188,.66));
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+  border-bottom:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px -20px rgba(20,85,90,.6)}
+.nav.scrolled .icon-btn,.nav.scrolled .lang-btn,.nav.scrolled .burger{background:rgba(255,255,255,.12);box-shadow:none}
+
+/* ---- logo ribbons: two frosted bands instead of a dark slab ---- */
+.marquee,.marquee:last-child{background:rgba(255,255,255,.38)!important;border-block:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 40px -30px rgba(20,85,90,.35)}
+.marquee:last-child{background:rgba(207,231,227,.45)!important}
+
+/* ---- media gets soft light frames ---- */
+.pi,.portrait-frame,.founder-photo img,.g-item img{box-shadow:0 30px 60px -30px rgba(20,85,90,.45),0 0 0 1px rgba(255,255,255,.6)}
+
+/* ---- footer: deep lagoon with a glow ---- */
+.footer{background:radial-gradient(60% 120% at 85% 0%,rgba(108,194,188,.25),transparent 60%),
+  radial-gradient(40% 90% at 5% 100%,rgba(242,160,123,.14),transparent 60%),linear-gradient(160deg,#173D3D,#0F2E31)!important}
+
+/* ---- page transition in the new palette ---- */
+.page-wipe{background:linear-gradient(135deg,#9FD6D0,var(--brand) 55%,var(--brand-dark))}
+
+@media (max-width:640px){
+  /* lighter glass on phones: less blur work, no drifting */
+  .svc,.tile,.ind,.why,.contact-card,.result,.ce-card{animation:none}
+  .svc,.tile,.ind,.why,.faq-item,.contact-card,.result,.stats-grid,.ce-card,.proj-info,.client-front,.m-logo{
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .proj-info{padding:34px 18px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  body::before,.svc,.tile,.ind,.why,.contact-card,.result,.ce-card{animation:none!important}
+}

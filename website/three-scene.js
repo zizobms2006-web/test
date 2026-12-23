@@ -41,7 +41,7 @@ function hero() {
   if (!canvas) return;
   const renderer = makeRenderer(canvas);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0xFFFFFF, 0.04);
+  scene.fog = new THREE.FogExp2(0xF6F4EF, 0.04);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   camera.position.set(0, 0, 9);
 

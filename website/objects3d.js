@@ -9,10 +9,13 @@ const canvases = [...document.querySelectorAll('canvas.obj3d')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = innerWidth < 760;
 
-const COLORS = { teal: '#279596', light: '#42BEBC', deep: '#106067', orange: '#FF5A1F', pearl: '#FFFFFF', slate: '#314A4F' };
+// softened "lagoon & pearl" palette; pearl objects are clear crystal
+const COLORS = { teal: '#4FA9A6', light: '#9FD6D0', deep: '#235F62', orange: '#F2A07B', pearl: '#FFFFFF', slate: '#47615F' };
 const material = (c, opts = {}) => new THREE.MeshPhysicalMaterial({
   color: COLORS[c], roughness: c === 'pearl' ? .28 : .22, metalness: c === 'deep' || c === 'slate' ? .25 : .08,
-  clearcoat: 1, clearcoatRoughness: .12, flatShading: !!opts.flat, ...opts.extra
+  clearcoat: 1, clearcoatRoughness: .12, flatShading: !!opts.flat,
+  ...(c === 'pearl' ? { transmission: .92, thickness: .9, roughness: .06, ior: 1.45, iridescence: .5, iridescenceIOR: 1.3 } : {}),
+  ...opts.extra
 });
 const GEO = {
   knot: () => new THREE.TorusKnotGeometry(.85, .3, 180, 28),

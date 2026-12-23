@@ -21,7 +21,9 @@ window.SITE = {
     { n: "Yum Yum", f: "yumyum", i: "food", s: ["مطاعم", "Restaurants"] },
     { n: "Lami Brand", f: "lami", i: "fashion", s: ["أزياء", "Fashion"] },
     { n: "D Store", f: "dstore", i: "fashion", s: ["أزياء", "Fashion"] },
-    { n: "RA' Designs", f: "raa", i: "tech", s: ["تصميم", "Design"] }
+    { n: "RA' Designs", f: "raa", i: "tech", s: ["تصميم", "Design"] },
+    { n: ["أثر", "Athar"], f: "athar", i: "services", s: ["وكالة تسويق", "Marketing agency"] },
+    { n: ["صيدلية كريستال", "Crystal Pharmacy"], f: "crystal", i: "health", s: ["صيدليات", "Pharmacy"] }
   ],
 
   // industries we work in (clients link to one with `i`); the first eight lead the grid
@@ -37,10 +39,28 @@ window.SITE = {
     { k: "fashion", icon: "fa-shirt", n: ["الأزياء والملابس", "Fashion & apparel"] },
     { k: "realestate", icon: "fa-building", n: ["العقارات والمقاولات", "Real estate & construction"] },
     { k: "ecommerce", icon: "fa-cart-shopping", n: ["التجارة الإلكترونية", "E-commerce"] },
-    { k: "tech", icon: "fa-microchip", n: ["التكنولوجيا والتصميم", "Technology & design"] }
+    { k: "tech", icon: "fa-microchip", n: ["التكنولوجيا والتصميم", "Technology & design"] },
+    { k: "health", icon: "fa-prescription-bottle-medical", n: ["الصيدليات والصحة", "Pharmacy & health"] },
+    { k: "services", icon: "fa-briefcase", n: ["الشركات والخدمات", "Agencies & services"] }
   ],
 
   projects: [
+    {
+      id: "athar", c: "brand",
+      name: "Athar", logo: "athar", imgs: ["athar1", "athar2", "athar3", "athar4", "athar5"],
+      sector: ["وكالة تسويق — ليبيا", "Marketing agency — Libya"],
+      title: ["هوية «أثر» — كحلي ودهبي يسيبوا أثر", "Athar — a navy-and-gold identity that leaves a mark"],
+      desc: ["هوية بصرية كاملة لوكالة تسويق في ليبيا: لوجو الريشة والسهم بالدهبي، ومطبوعات بريميوم — فولدر، كروت بيزنس، ليترهيد وظروف — وخطة محتوى للسوشيال باللهجة الليبية.", "A full visual identity for a Libyan marketing agency: the gold quill-and-arrow mark and premium stationery — folder, business cards, letterhead and envelopes — plus a social content plan in Libyan dialect."],
+      tags: [["هوية بصرية", "مطبوعات", "خطة محتوى"], ["Brand identity", "Stationery", "Content plan"]]
+    },
+    {
+      id: "crystal", c: "health",
+      name: "Crystal Pharmacy", logo: "crystal", imgs: ["crystal1", "crystal2", "crystal3", "crystal4"],
+      sector: ["صيدليات", "Pharmacy"],
+      title: ["صيدلية قريبة منك — على واتساب", "A neighbourhood pharmacy, one WhatsApp away"],
+      desc: ["تصوير منتجات العناية والبيبي والمكملات، ومحتوى شهري (بوستات وريلز) بهوية زرقا وبيضا، وإعلانات فيسبوك وإنستجرام هدفها رسايل واتساب — وكل معلومة طبية بتتراجع من صيدلي قبل النشر.", "Product photography for care, baby and supplements, a monthly content plan (posts and reels) in the blue-and-white identity, and Facebook/Instagram ads that drive WhatsApp orders — every medical line checked by a pharmacist first."],
+      tags: [["تصوير منتجات", "محتوى سوشيال", "إعلانات واتساب"], ["Product shoot", "Social content", "WhatsApp ads"]]
+    },
     {
       id: "velora", c: "beauty",
       name: "Velora Kiss", logo: "velora", imgs: ["velora3", "velora4", "velora1", "velora2"],
