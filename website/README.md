@@ -23,3 +23,10 @@ Arabic is the default. `?lang=en` opens the English version, and the EN/ع butto
 - Served from `/var/www/site` on the Contabo VPS by Caddy (`elmat7oon-agency.com`, with `www` redirecting to it). Client dashboards stay at `/agency`, `/kmq`, `/watania`, `/smartsteps` and `/guarobow`.
 - Redeploy: run the n8n workflow "Agency Dashboard Setup" with a command that pulls the `website` branch tarball into `/var/www/site`, removes `_src/` and `README.md`, and replaces `?v=dev` in the HTML files with a fresh version number (cache-busting). The home page and HTML are served with `Cache-Control: no-cache`.
 - Chat: n8n workflow "Chat AG". It loads the system prompt from the Google Doc and prices from the `SERVICES` tab of `El_Mat7oon_Agency_AI_Data`, keeps a separate memory per visitor, and registers leads through "Agency Register Lead" (platform `website`). Allowed origins: the landing page, `elmat7oon-agency.com` and `www.elmat7oon-agency.com`.
+
+## Server security header (CSP)
+The Caddy site block sends a Content-Security-Policy. It allows the CDNs the site loads
+(cdnjs, unpkg, jsdelivr, Google Fonts), the Facebook pixel, the n8n chat host, and the
+inline `<script>` blocks by their sha256 hash. **If you change any inline script** (language
+picker, pixel, importmap, chat init, loader failsafe), recompute its hash and update the
+`script-src` list in `/etc/caddy/Caddyfile`, or that script will be blocked.
