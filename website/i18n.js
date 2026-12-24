@@ -122,9 +122,9 @@
     'ph.clients.k': 'Our clients', 'ph.clients.t': 'Brands that chose to grow with us', 'ph.clients.l': 'From fashion and beauty to restaurants, real estate, education and manufacturing — across Egypt and the Gulf.',
     'ph.contact.k': 'Contact', 'ph.contact.t': 'Let’s get started', 'ph.contact.l': 'Message us on WhatsApp or give us a call, and our team will come back with a clear plan — not generic advice.',
 
-    'work.all': 'All', 'work.beauty': 'Beauty & care', 'work.food': 'Food & restaurants', 'work.fashion': 'Fashion', 'work.product': 'Products', 'work.edu': 'Education & services', 'work.brand': 'Brand identities', 'work.health': 'Pharmacy & health',
+    'work.all': 'All', 'work.beauty': 'Beauty & care', 'work.food': 'Food & restaurants', 'work.fashion': 'Fashion', 'work.product': 'Products', 'work.edu': 'Education & services', 'work.brand': 'Brand identities', 'work.health': 'Pharmacy & health', 'work.web': 'Websites & apps',
     'pd.sector': 'Sector',
-    'pd.services': 'What we did',
+    'pd.services': 'What we did', 'pd.visit': 'Visit the site',
     'pd.gallery': 'From the project',
     'pd.galleryTitle': 'The work we delivered',
     'pd.moreKicker': 'More projects',

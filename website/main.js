@@ -117,6 +117,7 @@
     slot('pdTitle').textContent = L(p.title);
     slot('pdDesc').textContent = L(p.desc);
     slot('pdSector').innerHTML = `<a href="projects.html?c=${p.c}">${L(p.sector)}</a>`;
+    if (p.url) { slot('pdVisit').href = p.url; slot('pdVisit').hidden = false; }
     slot('pdTags').innerHTML = L(p.tags).map(t => `<span>${t}</span>`).join('');
     slot('pdCover').innerHTML = `<span class="proj-stack">${p.imgs.slice(0, 3).map((f, k) => `<img class="pi pi-${k}" src="assets/work/${f}.webp" alt="">`).join('')}</span><span class="proj-zoom"><i class="fa-solid fa-expand"></i></span>`;
     slot('pdCover').dataset.gallery = '0';

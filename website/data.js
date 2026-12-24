@@ -23,7 +23,9 @@ window.SITE = {
     { n: "D Store", f: "dstore", i: "fashion", s: ["أزياء", "Fashion"] },
     { n: "RA' Designs", f: "raa", i: "tech", s: ["تصميم", "Design"] },
     { n: ["أثر", "Athar"], f: "athar", i: "services", s: ["وكالة تسويق", "Marketing agency"] },
-    { n: ["صيدلية كريستال", "Crystal Pharmacy"], f: "crystal", i: "health", s: ["صيدليات", "Pharmacy"] }
+    { n: ["صيدلية كريستال", "Crystal Pharmacy"], f: "crystal", i: "health", s: ["صيدليات", "Pharmacy"] },
+    { n: ["راس لانوف للنفط والغاز", "Ras Lanuf Oil & Gas"], f: "raslanuf", i: "energy", s: ["نفط وغاز", "Oil & gas"] },
+    { n: "KMQ Shield", f: "kmq", i: "automotive", s: ["حماية سيارات", "Car protection"] }
   ],
 
   // industries we work in (clients link to one with `i`); the first eight lead the grid
@@ -41,10 +43,29 @@ window.SITE = {
     { k: "ecommerce", icon: "fa-cart-shopping", n: ["التجارة الإلكترونية", "E-commerce"] },
     { k: "tech", icon: "fa-microchip", n: ["التكنولوجيا والتصميم", "Technology & design"] },
     { k: "health", icon: "fa-prescription-bottle-medical", n: ["الصيدليات والصحة", "Pharmacy & health"] },
-    { k: "services", icon: "fa-briefcase", n: ["الشركات والخدمات", "Agencies & services"] }
+    { k: "services", icon: "fa-briefcase", n: ["الشركات والخدمات", "Agencies & services"] },
+    { k: "energy", icon: "fa-oil-well", n: ["النفط والغاز والطاقة", "Oil, gas & energy"] },
+    { k: "automotive", icon: "fa-car", n: ["السيارات", "Automotive"] }
   ],
 
   projects: [
+    {
+      id: "raslanuf", c: "web",
+      name: "Ras Lanuf Oil & Gas", logo: "raslanuf", imgs: ["raslanuf1", "raslanuf2", "raslanuf3"],
+      url: "https://elmat7oon-agency.com/raslanuf/",
+      sector: ["نفط وغاز — ليبيا", "Oil & gas — Libya"],
+      title: ["موقع راس لانوف — مجمع بتروكيماويات بحجمه الحقيقي", "Ras Lanuf — a petrochemical complex, shown at full scale"],
+      desc: ["موقع رسمي عربي وإنجليزي لشركة راس لانوف لتصنيع النفط والغاز: الشركة وفروعها، الوحدات الإنتاجية، المشاريع، المركز الإعلامي والعطاءات — ورسم تفاعلي بيمشّي الزائر من النافثا لحد رصيف الشحن بالأرقام. بهوية الشركة الخضرا وسريع على الموبايل.", "An official Arabic/English website for Ras Lanuf Oil & Gas Processing Co.: the company and its branches, production units, projects, media centre and tenders — plus an interactive chart that walks visitors from naphtha to the shipping jetty, in numbers. Built on the company's green identity and fast on mobile."],
+      tags: [["تصميم وتطوير موقع", "عربي وإنجليزي", "رسوم تفاعلية", "موبايل"], ["Website design & build", "Arabic & English", "Interactive charts", "Mobile"]]
+    },
+    {
+      id: "kmqapp", c: "web",
+      name: "KMQ Shield", logo: "kmq", imgs: ["kmqapp1", "kmqapp2"],
+      sector: ["حماية سيارات — السعودية", "Car protection — Saudi Arabia"],
+      title: ["تطبيق KMQ — كل محادثات العملاء في شاشة واحدة", "The KMQ app — every customer chat on one screen"],
+      desc: ["تطبيق ويب خاص لفريق مبيعات مركز حماية سيارات بـ 7 فروع: صندوق وارد واحد بيجمع واتساب وإنستجرام وفيسبوك وتيك توك، مع تنبيه بكل رسالة جديدة، بحث وتسمية للمحادثات، وإرسال صور وميديا — وردود مقترحة بالذكاء الاصطناعي. ومعاه المحتوى والإعلانات الشهرية للبراند.", "A private web app for the sales team of a 7-branch car-protection centre: one inbox for WhatsApp, Instagram, Facebook and TikTok, with alerts for every new message, search and conversation naming, photo and media sending — and AI-suggested replies. Alongside the brand's monthly content and ads."],
+      tags: [["تطبيق ويب", "صندوق وارد موحّد", "AI ردود", "محتوى وإعلانات"], ["Web app", "Unified inbox", "AI replies", "Content & ads"]]
+    },
     {
       id: "athar", c: "brand",
       name: "Athar", logo: "athar", imgs: ["athar1", "athar2", "athar3", "athar4", "athar5"],
