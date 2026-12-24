@@ -16,7 +16,7 @@
   /* ================= Content renderers (each runs only if its slot is on this page) ================= */
   const logoOf = p => p.logo ? `<img src="assets/clients/${p.logo}.webp" alt="">` : `<span class="proj-mono">${p.name.split(' ').map(w => w[0]).join('')}</span>`;
   const projectCard = p => `
-    <a class="pcard tilt" data-tilt="6" data-c="${p.c}" href="project.html?id=${p.id}">
+    <a class="pcard tilt" data-tilt="6" data-c="${p.c}" href="work.html?id=${p.id}">
       <span class="pc-media">${p.imgs.slice(0, 3).map((f, k) => `<img class="pi pi-${k}" src="assets/work/${f}.webp" alt="" loading="lazy">`).join('')}</span>
       <span class="pc-body">
         <span class="proj-client">${logoOf(p)}<span><b>${p.name}</b><small>${L(p.sector)}</small></span></span>
@@ -62,17 +62,17 @@
         <div class="client-face client-back">
           <img src="assets/clients/${c.f}.webp" alt="" loading="lazy">
           <b>${L(c.n)}</b><small>${L(c.s)}</small>
-          ${pr ? `<a class="client-go" href="project.html?id=${pr.id}">${en ? 'View project' : 'شوف المشروع'} ${arrow}</a>` : ''}
+          ${pr ? `<a class="client-go" href="work.html?id=${pr.id}">${en ? 'View project' : 'شوف المشروع'} ${arrow}</a>` : ''}
         </div>
       </div>
-      <figcaption>${pr ? `<a href="project.html?id=${pr.id}"><b>${L(c.n)}</b></a>` : `<b>${L(c.n)}</b>`}<small>${L(c.s)}</small></figcaption>
+      <figcaption>${pr ? `<a href="work.html?id=${pr.id}"><b>${L(c.n)}</b></a>` : `<b>${L(c.n)}</b>`}<small>${L(c.s)}</small></figcaption>
     </figure>`; }).join('');
 
   if (slot('marqueeA')) {
     // each logo opens that client's project, or the clients page
     const onClients = document.body.dataset.page === 'clients';
     const logos = D.clients.map(c => {
-      const pr = projOf(c.f), href = pr ? `project.html?id=${pr.id}` : onClients ? '' : 'clients.html';
+      const pr = projOf(c.f), href = pr ? `work.html?id=${pr.id}` : onClients ? '' : 'clients.html';
       const img = `<img src="assets/clients/${c.f}.webp" alt="${L(c.n)}" loading="lazy">`;
       return href ? `<a class="m-logo" href="${href}" tabindex="-1">${img}</a>` : `<div class="m-logo">${img}</div>`;
     });
@@ -106,7 +106,7 @@
       <div class="faq-a"><div><p>${f.a}</p></div></div>
     </div>`).join('');
 
-  // project detail page: project.html?id=<id>
+  // project detail page: work.html?id=<id>
   let detail = null;
   if (slot('pdTitle')) {
     const id = new URLSearchParams(location.search).get('id');

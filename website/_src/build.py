@@ -106,8 +106,10 @@ def build():
         active = 'projects' if name == 'project' else name
         html = html.replace(f'data-nav="{active}"', f'data-nav="{active}" class="active" aria-current="page"')
         assert '{{' not in html, f'unfilled placeholder in {name}'
-        (OUT / f'{name}.html').write_text(html, encoding='utf-8')
-        print('built', f'{name}.html')
+        # the project page is served as work.html: the server redirects /project.html
+        fname = 'work.html' if name == 'project' else f'{name}.html'
+        (OUT / fname).write_text(html, encoding='utf-8')
+        print('built', fname)
 
 
 if __name__ == '__main__':
