@@ -51,20 +51,20 @@ window.SITE = {
   projects: [
     {
       id: "raslanuf", c: "web",
-      name: "Ras Lanuf Oil & Gas", logo: "raslanuf", imgs: ["raslanuf1", "raslanuf2", "raslanuf3"],
+      name: "Ras Lanuf Oil & Gas", logo: "raslanuf", imgs: ["raslanuf1", "raslanuf2", "raslanuf3", "raslanuf4", "raslanuf5"],
       url: "https://elmat7oon-agency.com/raslanuf/",
-      sector: ["نفط وغاز — ليبيا", "Oil & gas — Libya"],
-      title: ["موقع راس لانوف — مجمع بتروكيماويات بحجمه الحقيقي", "Ras Lanuf — a petrochemical complex, shown at full scale"],
-      desc: ["موقع رسمي عربي وإنجليزي لشركة راس لانوف لتصنيع النفط والغاز: الشركة وفروعها، الوحدات الإنتاجية، المشاريع، المركز الإعلامي والعطاءات — ورسم تفاعلي بيمشّي الزائر من النافثا لحد رصيف الشحن بالأرقام. بهوية الشركة الخضرا وسريع على الموبايل.", "An official Arabic/English website for Ras Lanuf Oil & Gas Processing Co.: the company and its branches, production units, projects, media centre and tenders — plus an interactive chart that walks visitors from naphtha to the shipping jetty, in numbers. Built on the company's green identity and fast on mobile."],
-      tags: [["تصميم وتطوير موقع", "عربي وإنجليزي", "رسوم تفاعلية", "موبايل"], ["Website design & build", "Arabic & English", "Interactive charts", "Mobile"]]
+      sector: ["نفط وبتروكيماويات — ليبيا", "Oil & petrochemicals — Libya"],
+      title: ["موقع بيعدّي بيك جوه المصنع بـ 3D", "A website that walks you through the plant in 3D"],
+      desc: ["إعادة بناء موقع شركة راس لانوف الليبية لتصنيع النفط والغاز من الصفر، بالعربي والإنجليزي: جولة 3D في المجمع الصناعي، وصفحات للإنتاج والأخبار والعطاءات، ولوحة تحكم خاصة تدير المحتوى. (نسخة العرض — قبل الإطلاق)", "A ground-up rebuild of the website for Libya's Ras Lanuf Oil & Gas Processing Co., in Arabic and English: a 3D tour of the industrial complex, pages for production, news and tenders, and a private admin panel to run the content. (Preview build — pre-launch)"],
+      tags: [["موقع 3D", "عربي وإنجليزي", "لوحة تحكم"], ["3D website", "Arabic & English", "Admin panel"]]
     },
     {
-      id: "kmqapp", c: "web",
-      name: "KMQ Shield", logo: "kmq", imgs: ["kmqapp1", "kmqapp2"],
-      sector: ["حماية سيارات — السعودية", "Car protection — Saudi Arabia"],
-      title: ["تطبيق KMQ — كل محادثات العملاء في شاشة واحدة", "The KMQ app — every customer chat on one screen"],
-      desc: ["تطبيق ويب خاص لفريق مبيعات مركز حماية سيارات بـ 7 فروع: صندوق وارد واحد بيجمع واتساب وإنستجرام وفيسبوك وتيك توك، مع تنبيه بكل رسالة جديدة، بحث وتسمية للمحادثات، وإرسال صور وميديا — وردود مقترحة بالذكاء الاصطناعي. ومعاه المحتوى والإعلانات الشهرية للبراند.", "A private web app for the sales team of a 7-branch car-protection centre: one inbox for WhatsApp, Instagram, Facebook and TikTok, with alerts for every new message, search and conversation naming, photo and media sending — and AI-suggested replies. Alongside the brand's monthly content and ads."],
-      tags: [["تطبيق ويب", "صندوق وارد موحّد", "AI ردود", "محتوى وإعلانات"], ["Web app", "Unified inbox", "AI replies", "Content & ads"]]
+      id: "kmq", c: "web",
+      name: "KMQ Shield", logo: "kmq", imgs: ["kmq1", "kmq-3d1", "kmq2", "kmq3", "kmq4", "kmq-3d2"],
+      sector: ["حماية السيارات — السعودية", "Car protection — Saudi Arabia"],
+      title: ["العميل يحجز ويشوف شكل عربيته قبل ما ييجي", "Customers book — and see their car finished — before they arrive"],
+      desc: ["أبلكيشن لعملاء KMQ Shield على iPhone وAndroid: خدمات وعروض وحجز مواعيد ومتابعة حالة الحجز، ومساعد AI بيرد على الأسئلة، ومعاينة الخدمة على صورة عربية العميل. (قيد الإطلاق — الشاشات ببيانات تجريبية)", "An iPhone and Android app for KMQ Shield customers: services, offers, booking and booking status, an AI assistant that answers questions, and a preview of the service on a photo of the customer's own car. (Launching soon — screens use sample data)"],
+      tags: [["أبلكيشن iOS وAndroid", "حجز مواعيد", "مساعد AI"], ["iOS & Android app", "Booking", "AI assistant"]]
     },
     {
       id: "athar", c: "brand",
